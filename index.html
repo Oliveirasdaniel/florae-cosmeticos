@@ -256,10 +256,15 @@
         }
 
         .produto-img {
-            height: 180px;
+            height: 250px;
             background-color: #ddd;
             background-size: cover;
             background-position: center;
+            cursor: pointer;
+        }
+        
+        .produto-img:hover {
+            opacity: 0.9;
         }
 
         .produto-info {
@@ -409,6 +414,41 @@
             font-weight: 600;
         }
 
+        /* Modal de Descrição de Produto */
+        #produto-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            z-index: 3000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .produto-modal-content {
+            background: var(--branco);
+            padding: 30px;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.15);
+            text-align: left;
+        }
+
+        .fechar-produto {
+            position: absolute;
+            right: 20px;
+            top: 15px;
+            font-size: 28px;
+            cursor: pointer;
+            color: var(--marrom);
+            line-height: 1;
+        }
+
         footer {
             text-align: center;
             padding: 30px;
@@ -510,90 +550,80 @@
         </div>
     </section>
 
-    <!-- Catálogo de E-commerce Fictício -->
+    <!-- Catálogo de E-commerce Substituído -->
     <section id="catalogo">
         <h2 class="section-title">Catálogo E-commerce</h2>
-        <p style="text-align: center; margin-bottom: 10px;">Adicione itens ao carrinho e acompanhe o valor em tempo real:</p>
+        <p style="text-align: center; margin-bottom: 10px;">Clique na imagem para ver os ingredientes ou adicione ao carrinho:</p>
         <div class="grid-cards">
             
             <div class="card">
-                <div class="produto-img" style="background-image: url('https://images.unsplash.com/photo-1535585209827-a15fcdbc4c2d?auto=format&fit=crop&w=500&q=80')"></div>
+                <div class="produto-img" style="background-image: url('produto 1.png')" onclick="abrirModalProduto('Florae Raiz Viva — Shampoo', 'Ingredientes: aloe vera (babosa), extrato de alecrim, chá verde e camomila.')" title="Clique para detalhes"></div>
                 <div class="produto-info">
-                    <h3>Shampoo Botânico</h3>
-                    <p>Limpeza suave e nutritiva.</p>
+                    <h3>Florae Raiz Viva</h3>
+                    <p>Shampoo</p>
                     <span class="preco">R$ 59,90</span>
                 </div>
-                <button onclick="adicionarItem('Shampoo Botânico', 59.90)">Adicionar</button>
+                <button onclick="adicionarItem('Florae Raiz Viva', 59.90)">Adicionar</button>
             </div>
 
             <div class="card">
-                <div class="produto-img" style="background-image: url('https://images.unsplash.com/photo-1526947425960-945c6e72858f?auto=format&fit=crop&w=500&q=80')"></div>
+                <div class="produto-img" style="background-image: url('produto 2.png')" onclick="abrirModalProduto('Florae Jardim Suave — Condicionador', 'Ingredientes: óleo de coco, manteiga de karité, aloe vera e extrato de lavanda.')" title="Clique para detalhes"></div>
                 <div class="produto-info">
-                    <h3>Condicionador Nutritivo</h3>
-                    <p>Desembaraço e emoliência natural.</p>
+                    <h3>Florae Jardim Suave</h3>
+                    <p>Condicionador</p>
                     <span class="preco">R$ 64,90</span>
                 </div>
-                <button onclick="adicionarItem('Condicionador Nutritivo', 64.90)">Adicionar</button>
+                <button onclick="adicionarItem('Florae Jardim Suave', 64.90)">Adicionar</button>
             </div>
 
             <div class="card">
-                <div class="produto-img" style="background-image: url('https://images.unsplash.com/photo-1608248597359-994b62145e65?auto=format&fit=crop&w=500&q=80')"></div>
+                <div class="produto-img" style="background-image: url('produto 3.png')" onclick="abrirModalProduto('Florae Hidratação Botânica — Máscara Hidratante', 'Ingredientes: aloe vera, óleo de argan, óleo de abacate e manteiga de karité.')" title="Clique para detalhes"></div>
                 <div class="produto-info">
-                    <h3>Máscara de Hidratação</h3>
-                    <p>Tratamento profundo intensivo.</p>
+                    <h3>Florae Hidratação Botânica</h3>
+                    <p>Máscara Hidratante</p>
                     <span class="preco">R$ 79,90</span>
                 </div>
-                <button onclick="adicionarItem('Máscara de Hidratação', 79.90)">Adicionar</button>
+                <button onclick="adicionarItem('Florae Hidratação Botânica', 79.90)">Adicionar</button>
             </div>
 
             <div class="card">
-                <div class="produto-img" style="background-image: url('https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=500&q=80')"></div>
+                <div class="produto-img" style="background-image: url('produto 4.jfif')" onclick="abrirModalProduto('Florae Definição Natural — Creme de Pentear', 'Ingredientes: aloe vera, óleo de coco, manteiga de murumuru e extrato de linhaça.')" title="Clique para detalhes"></div>
                 <div class="produto-info">
-                    <h3>Creme de Pentear</h3>
-                    <p>Definição leve e controle de frizz.</p>
+                    <h3>Florae Definição Natural</h3>
+                    <p>Creme de Pentear</p>
                     <span class="preco">R$ 49,90</span>
                 </div>
-                <button onclick="adicionarItem('Creme de Pentear', 49.90)">Adicionar</button>
+                <button onclick="adicionarItem('Florae Definição Natural', 49.90)">Adicionar</button>
             </div>
 
             <div class="card">
-                <div class="produto-img" style="background-image: url('https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&w=500&q=80')"></div>
+                <div class="produto-img" style="background-image: url('produto 5.jfif')" onclick="abrirModalProduto('Florae Gotas de Florae — Sérum Capilar Reparador', 'Ingredientes: óleo de argan, óleo de jojoba, óleo de semente de uva e vitamina E de origem vegetal.')" title="Clique para detalhes"></div>
                 <div class="produto-info">
-                    <h3>Sérum Capilar Reparador</h3>
-                    <p>Brilho imediato e pontas seladas.</p>
+                    <h3>Florae Gotas de Florae</h3>
+                    <p>Sérum Capilar Reparador</p>
                     <span class="preco">R$ 69,90</span>
                 </div>
-                <button onclick="adicionarItem('Sérum Capilar Reparador', 69.90)">Adicionar</button>
+                <button onclick="adicionarItem('Florae Gotas de Florae', 69.90)">Adicionar</button>
             </div>
 
             <div class="card">
-                <div class="produto-img" style="background-image: url('https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=500&q=80')"></div>
+                <div class="produto-img" style="background-image: url('produto 6.jfif')" onclick="abrirModalProduto('Florae Raízes Renovadas — Tônico Revitalizante', 'Ingredientes: extrato de alecrim, hortelã, aloe vera e chá verde.')" title="Clique para detalhes"></div>
                 <div class="produto-info">
-                    <h3>Tônico Revitalizante</h3>
-                    <p>Fortalece a raiz e estimula o crescimento.</p>
+                    <h3>Florae Raízes Renovadas</h3>
+                    <p>Tônico Revitalizante</p>
                     <span class="preco">R$ 84,90</span>
                 </div>
-                <button onclick="adicionarItem('Tônico Revitalizante', 84.90)">Adicionar</button>
+                <button onclick="adicionarItem('Florae Raízes Renovadas', 84.90)">Adicionar</button>
             </div>
 
             <div class="card">
-                <div class="produto-img" style="background-image: url('https://images.unsplash.com/photo-1563178406-4cdc2923acbc?auto=format&fit=crop&w=500&q=80')"></div>
+                <div class="produto-img" style="background-image: url('produto 7.jfif')" onclick="abrirModalProduto('Florae Purificação Natural — Esfoliante para o Couro Cabeludo', 'Ingredientes: açúcar demerara, aloe vera, óleo de jojoba e extrato de hortelã.')" title="Clique para detalhes"></div>
                 <div class="produto-info">
-                    <h3>Esfoliante para o Couro Cabeludo</h3>
-                    <p>Detox e limpeza profunda.</p>
+                    <h3>Florae Purificação Natural</h3>
+                    <p>Esfoliante para o Couro Cabeludo</p>
                     <span class="preco">R$ 52,90</span>
                 </div>
-                <button onclick="adicionarItem('Esfoliante Couro Cabeludo', 52.90)">Adicionar</button>
-            </div>
-
-            <div class="card">
-                <div class="produto-img" style="background-image: url('https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=500&q=80')"></div>
-                <div class="produto-info">
-                    <h3>Kit Completo Florae</h3>
-                    <p>Shampoo, Condicionador, Máscara e Creme.</p>
-                    <span class="preco">R$ 219,90</span>
-                </div>
-                <button onclick="adicionarItem('Kit Completo Florae', 219.90)">Adicionar</button>
+                <button onclick="adicionarItem('Florae Purificação Natural', 52.90)">Adicionar</button>
             </div>
 
         </div>
@@ -642,6 +672,15 @@
         </div>
         <div class="cart-total">Total: R$ <span id="cart-total-value">0,00</span></div>
         <button class="btn-checkout" onclick="finalizarCompra()">Finalizar Pagamento</button>
+    </div>
+
+    <!-- Modal Dinâmico de Descrição de Produto -->
+    <div id="produto-modal">
+        <div class="produto-modal-content">
+            <span class="fechar-produto" onclick="fecharModalProduto()">&times;</span>
+            <h3 id="modal-produto-titulo" style="color: var(--verde-escuro); margin-bottom: 15px; border-bottom: 1px solid #eee; padding-bottom: 10px;"></h3>
+            <p id="modal-produto-descricao" style="color: #444; font-size: 0.95rem;"></p>
+        </div>
     </div>
 
     <!-- Footer -->
@@ -726,6 +765,25 @@
             carrinho = [];
             atualizarCarrinho();
             toggleCart();
+        }
+
+        // Funções para o Modal de Produto
+        function abrirModalProduto(titulo, descricao) {
+            document.getElementById('modal-produto-titulo').innerText = titulo;
+            document.getElementById('modal-produto-descricao').innerText = descricao;
+            document.getElementById('produto-modal').style.display = 'flex';
+        }
+
+        function fecharModalProduto() {
+            document.getElementById('produto-modal').style.display = 'none';
+        }
+
+        // Fechar modal ao clicar fora dele
+        window.onclick = function(event) {
+            let modalProduto = document.getElementById('produto-modal');
+            if (event.target == modalProduto) {
+                modalProduto.style.display = "none";
+            }
         }
     </script>
 </body>
