@@ -310,11 +310,11 @@
     /* Catálogo em forma de dados: o quiz só recomenda produtos que existem de fato. */
     const PRODUTOS = {
         shampoo: { nome: 'Florae Raiz Viva', categoria: 'Shampoo', preco: 59.90, passo: 'Lavagem' },
-        condicionador: { nome: 'Florae Jardim Suave', categoria: 'Condicionador', preco: 64.90, passo: 'Condicionamento' },
-        mascara: { nome: 'Florae Hidratação Botânica', categoria: 'Máscara hidratante', preco: 79.90, passo: 'Tratamento profundo' },
+        condicionador: { nome: 'Florae Jardim Suave', categoria: 'Condicionador', preco: 52.90, passo: 'Condicionamento' },
+        mascara: { nome: 'Florae Hidratação Botânica', categoria: 'Máscara hidratante', preco: 69.90, passo: 'Tratamento profundo' },
         creme: { nome: 'Florae Definição Natural', categoria: 'Creme de pentear', preco: 49.90, passo: 'Finalização' },
-        serum: { nome: 'Gotas de Florae', categoria: 'Sérum capilar reparador', preco: 69.90, passo: 'Selagem das pontas' },
-        tonico: { nome: 'Florae Raízes Renovadas', categoria: 'Tônico revitalizante', preco: 84.90, passo: 'Cuidado da raiz' },
+        serum: { nome: 'Gotas de Florae', categoria: 'Sérum capilar reparador', preco: 49.90, passo: 'Selagem das pontas' },
+        tonico: { nome: 'Florae Raízes Renovadas', categoria: 'Tônico revitalizante', preco: 69.90, passo: 'Cuidado da raiz' },
         esfoliante: { nome: 'Florae Purificação Natural', categoria: 'Esfoliante para o couro cabeludo', preco: 52.90, passo: 'Detox semanal' }
     };
 
