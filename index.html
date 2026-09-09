@@ -1,790 +1,483 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Florae Cosméticos | Beleza que nasce da natureza</title>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg-offwhite: #F5F0EB;
-            --verde-escuro: #3B4D3C;
-            --marrom: #4A3525;
-            --branco: #FFFFFF;
-            --dourado: #C5A880;
-        }
+    <meta name="description"
+        content="Florae Cosméticos: cuidados capilares veganos, cruelty-free e sustentáveis, feitos com ingredientes botânicos de alta performance.">
+    <meta name="theme-color" content="#3B4D3C">
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            scroll-behavior: smooth;
-        }
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Florae Cosméticos | Beleza que nasce da natureza">
+    <meta property="og:description"
+        content="Cuidados capilares veganos, cruelty-free e sustentáveis, feitos com ingredientes botânicos.">
+    <meta property="og:image" content="hero-chuva.jpg">
+    <meta property="og:locale" content="pt_BR">
 
-        body {
-            font-family: 'Poppins', sans-serif;
-            background-color: var(--bg-offwhite);
-            color: var(--marrom);
-            line-height: 1.6;
-            position: relative;
-        }
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
 
-        h1, h2, h3 {
-            font-family: 'Playfair Display', serif;
-        }
-
-        /* Header */
-        header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 15px 8%;
-            background-color: var(--bg-offwhite);
-            border-bottom: 1px solid rgba(74, 53, 37, 0.15);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-        }
-
-        .logo-container img {
-            width: 110px;
-            height: auto;
-        }
-
-        nav {
-            display: flex;
-            gap: 20px;
-        }
-
-        nav a {
-            text-decoration: none;
-            color: var(--marrom);
-            font-weight: 500;
-            transition: color 0.3s;
-        }
-
-        nav a:hover {
-            color: var(--verde-escuro);
-        }
-
-        .cart-btn {
-            background-color: var(--verde-escuro);
-            color: var(--branco);
-            border: none;
-            padding: 8px 18px;
-            border-radius: 20px;
-            cursor: pointer;
-            font-weight: 500;
-            transition: background 0.3s;
-        }
-
-        .cart-btn:hover {
-            background-color: #2b382c;
-        }
-
-        /* Seções Gerais */
-        section {
-            padding: 70px 10%;
-        }
-
-        .section-title {
-            font-size: 2.3rem;
-            color: var(--verde-escuro);
-            margin-bottom: 20px;
-            text-align: center;
-        }
-
-        /* Hero */
-        .hero {
-            text-align: center;
-            padding: 100px 20px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        .hero h1 {
-            font-size: 3.2rem;
-            color: var(--verde-escuro);
-            margin-bottom: 15px;
-        }
-
-        .hero p {
-            font-size: 1.1rem;
-            max-width: 700px;
-            margin-bottom: 30px;
-        }
-
-        .btn-primario {
-            background-color: var(--verde-escuro);
-            color: var(--branco);
-            padding: 12px 30px;
-            border-radius: 30px;
-            text-decoration: none;
-            font-weight: 500;
-            transition: background 0.3s;
-        }
-
-        .btn-primario:hover {
-            background-color: #2b382c;
-        }
-
-        /* Sobre & Missão */
-        .sobre-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 40px;
-            align-items: center;
-        }
-
-        .card-missao {
-            background-color: var(--branco);
-            padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-            border-left: 4px solid var(--verde-escuro);
-        }
-
-        /* Tags de Ingredientes */
-        .ingredientes-container {
-            text-align: center;
-            background-color: #ede5dd;
-        }
-
-        .ingredientes-tags {
-            display: flex;
-            justify-content: center;
-            gap: 12px;
-            margin-top: 25px;
-            flex-wrap: wrap;
-        }
-
-        .tag {
-            background-color: var(--branco);
-            padding: 8px 20px;
-            border-radius: 20px;
-            font-size: 0.9rem;
-            color: var(--verde-escuro);
-            font-weight: 500;
-            border: 1px solid var(--dourado);
-        }
-
-        /* Fluxo Operacional */
-        .fluxo-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-            gap: 15px;
-            margin-top: 30px;
-        }
-
-        .fluxo-passo {
-            background-color: var(--branco);
-            padding: 15px;
-            border-radius: 8px;
-            text-align: center;
-            font-size: 0.85rem;
-            font-weight: 500;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
-            border-top: 3px solid var(--verde-escuro);
-        }
-
-        /* Seção Diagnóstico Capilar */
-        .diagnostico-section {
-            background-color: #e8ede7;
-            text-align: center;
-        }
-
-        .quiz-box {
-            background: var(--branco);
-            max-width: 600px;
-            margin: 30px auto 0 auto;
-            padding: 30px;
-            border-radius: 15px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-        }
-
-        .quiz-box select {
-            width: 100%;
-            padding: 12px;
-            margin: 15px 0 20px 0;
-            border-radius: 8px;
-            border: 1px solid #ccc;
-            font-family: 'Poppins', sans-serif;
-            font-size: 1rem;
-            outline: none;
-        }
-
-        .btn-quiz {
-            background-color: var(--verde-escuro);
-            color: var(--branco);
-            border: none;
-            padding: 12px 25px;
-            border-radius: 25px;
-            cursor: pointer;
-            font-weight: 500;
-            font-size: 1rem;
-        }
-
-        #resultado-diagnostico {
-            margin-top: 20px;
-            font-weight: 500;
-            color: var(--marrom);
-        }
-
-        /* Grid de Cards (Produtos e Modelos) */
-        .grid-cards {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 30px;
-            margin-top: 30px;
-            width: 100%;
-        }
-
-        .card {
-            background-color: var(--branco);
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            transition: transform 0.3s;
-        }
-
-        .card:hover {
-            transform: translateY(-5px);
-        }
-
-        .produto-img {
-            height: 250px;
-            background-color: #ddd;
-            background-size: cover;
-            background-position: center;
-            cursor: pointer;
-        }
-        
-        .produto-img:hover {
-            opacity: 0.9;
-        }
-
-        .produto-info {
-            padding: 20px;
-            text-align: left;
-        }
-
-        .card h3 {
-            color: var(--verde-escuro);
-            margin-bottom: 8px;
-            font-size: 1.2rem;
-        }
-
-        .card p {
-            color: #666;
-            margin-bottom: 12px;
-            font-size: 0.85rem;
-        }
-
-        .preco {
-            font-weight: 600;
-            color: var(--marrom);
-            font-size: 1.1rem;
-            display: block;
-            margin-bottom: 15px;
-        }
-
-        .card button {
-            background-color: var(--marrom);
-            color: var(--branco);
-            border: none;
-            padding: 10px;
-            cursor: pointer;
-            font-weight: 500;
-            transition: background 0.3s;
-            width: 100%;
-        }
-
-        .card button:hover {
-            background-color: var(--verde-escuro);
-        }
-
-        /* Expansões Futuras */
-        .expansoes {
-            background-color: var(--verde-escuro);
-            color: var(--branco);
-            text-align: center;
-        }
-
-        .expansoes h2 {
-            color: var(--branco);
-        }
-
-        .grid-expansoes {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 20px;
-            margin-top: 30px;
-            text-align: left;
-        }
-
-        .exp-card {
-            background: rgba(255,255,255,0.06);
-            padding: 20px;
-            border-radius: 8px;
-            border: 1px solid rgba(255,255,255,0.1);
-        }
-
-        .exp-card h3 {
-            color: var(--dourado);
-            margin-bottom: 8px;
-            font-size: 1.1rem;
-        }
-
-        .exp-card p {
-            color: #ddd;
-            font-size: 0.9rem;
-        }
-
-        /* Modelos */
-        .foto-modelo {
-            width: 100%;
-            height: 350px;
-            object-fit: cover;
-            border-radius: 10px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-        }
-
-        /* Carrinho Modal */
-        #cart-modal {
-            position: fixed;
-            right: 30px;
-            top: 90px;
-            background: var(--branco);
-            padding: 25px;
-            border-radius: 12px;
-            box-shadow: 0 5px 25px rgba(0,0,0,0.15);
-            width: 320px;
-            display: none;
-            z-index: 2000;
-            border: 1px solid var(--dourado);
-        }
-
-        #cart-modal h3 {
-            color: var(--verde-escuro);
-            margin-bottom: 15px;
-            border-bottom: 1px solid #eee;
-            padding-bottom: 10px;
-        }
-
-        .cart-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 10px;
-            font-size: 0.9rem;
-        }
-
-        .btn-remover {
-            background: #d9534f;
-            color: white;
-            border: none;
-            padding: 4px 8px;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 0.8rem;
-        }
-
-        .cart-total {
-            font-weight: 600;
-            font-size: 1.1rem;
-            margin: 15px 0;
-            color: var(--verde-escuro);
-            border-top: 1px dashed #ccc;
-            padding-top: 10px;
-            text-align: right;
-        }
-
-        .btn-checkout {
-            background-color: var(--verde-escuro);
-            color: white;
-            border: none;
-            width: 100%;
-            padding: 10px;
-            border-radius: 6px;
-            cursor: pointer;
-            font-weight: 600;
-        }
-
-        /* Modal de Descrição de Produto */
-        #produto-modal {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0,0,0,0.6);
-            z-index: 3000;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .produto-modal-content {
-            background: var(--branco);
-            padding: 30px;
-            border-radius: 12px;
-            width: 90%;
-            max-width: 500px;
-            position: relative;
-            box-shadow: 0 5px 25px rgba(0,0,0,0.15);
-            text-align: left;
-        }
-
-        .fechar-produto {
-            position: absolute;
-            right: 20px;
-            top: 15px;
-            font-size: 28px;
-            cursor: pointer;
-            color: var(--marrom);
-            line-height: 1;
-        }
-
-        footer {
-            text-align: center;
-            padding: 30px;
-            background-color: #2b1f17;
-            color: #ccc;
-            font-size: 0.9rem;
-        }
-
-        @media(max-width: 768px) {
-            .sobre-grid { grid-template-columns: 1fr; }
-            nav { display: none; }
-        }
-    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Poppins:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
 </head>
-<body>
 
-    <!-- Header -->
-    <header>
-        <div class="logo-container">
-            <img src="logo.png" alt="Florae Logo">
-        </div>
-        <nav>
+<body>
+    <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+
+    <!-- ==================== Cabeçalho ==================== -->
+    <header class="cabecalho" id="cabecalho">
+        <a class="logo" href="#inicio" aria-label="Florae Cosméticos — início">
+            <img src="logo.png" alt="Florae Cosméticos" width="72" height="48">
+        </a>
+
+        <nav class="nav" id="nav-principal" aria-label="Navegação principal">
             <a href="#inicio">Início</a>
             <a href="#sobre">A Marca</a>
             <a href="#diagnostico">Diagnóstico</a>
             <a href="#catalogo">Catálogo</a>
             <a href="#modelos">Modelos</a>
         </nav>
-        <button class="cart-btn" onclick="toggleCart()">🛒 Carrinho (<span id="cart-count">0</span>)</button>
+
+        <div class="acoes-cabecalho">
+            <button class="btn-carrinho" id="abrir-carrinho" aria-haspopup="dialog" aria-controls="carrinho">
+                <span aria-hidden="true">🛒</span>
+                <span class="rotulo-carrinho">Carrinho</span>
+                <span class="contador-carrinho" id="contador-carrinho">0</span>
+                <span class="sr-only">itens no carrinho</span>
+            </button>
+
+            <button class="btn-menu" id="btn-menu" aria-expanded="false" aria-controls="nav-principal">
+                <span class="btn-menu__barra" aria-hidden="true"></span>
+                <span class="sr-only">Abrir menu</span>
+            </button>
+        </div>
     </header>
 
-    <!-- Hero Section -->
-    <section id="inicio" class="hero">
-        <h1>Beleza que nasce da natureza</h1>
-        <p>Cuidados capilares veganos, sustentáveis e de alta performance, inspirados na pureza do meio ambiente para realçar a sua essência.</p>
-        <a href="#catalogo" class="btn-primario">Explorar Catálogo</a>
-    </section>
+    <main id="conteudo">
 
-    <!-- Sobre & Missão -->
-    <section id="sobre">
-        <div class="sobre-grid">
+        <!-- ==================== Hero ==================== -->
+        <section class="hero" id="inicio">
+            <video class="hero__video" id="hero-video" poster="hero-chuva.jpg" autoplay muted loop playsinline
+                preload="auto" tabindex="-1" aria-hidden="true">
+                <source src="hero-chuva.mp4" type="video/mp4">
+            </video>
+            <div class="hero__veu" aria-hidden="true"></div>
+
+            <div class="hero__conteudo">
+                <p class="eyebrow">Vegano &middot; Cruelty-free &middot; Botânico</p>
+                <h1>Beleza que nasce da <em>natureza</em></h1>
+                <p class="hero__texto">Cuidados capilares veganos, sustentáveis e de alta performance, inspirados na
+                    pureza do meio ambiente para realçar a sua essência.</p>
+                <div class="hero-acoes">
+                    <a href="#catalogo" class="btn btn--primario">Explorar catálogo</a>
+                    <a href="#diagnostico" class="btn btn--claro">Fazer diagnóstico capilar</a>
+                </div>
+                <ul class="selos">
+                    <li>100% vegano</li>
+                    <li>Sem testes em animais</li>
+                    <li>Embalagens conscientes</li>
+                </ul>
+            </div>
+
+            <a class="hero__seta" href="#sobre" aria-label="Rolar para o conteúdo">
+                <span aria-hidden="true"></span>
+            </a>
+        </section>
+
+        <!-- ==================== Sobre & Missão ==================== -->
+        <section class="secao" id="sobre">
+            <div class="secao__interna sobre-grid">
+                <div>
+                    <div class="cabecalho-secao cabecalho-secao--esquerda">
+                        <p class="eyebrow">A marca</p>
+                        <h2 class="titulo-secao">A Florae</h2>
+                    </div>
+                    <p>A Florae é uma marca de cuidados capilares veganos inspirada na natureza. Criada para unir
+                        beleza, autocuidado e sustentabilidade, oferece produtos que valorizam diferentes tipos de
+                        cabelo e tornam o cuidado diário mais leve e especial.</p>
+                    <p>Nosso atendimento foca na escuta ativa, comunicação humanizada, recomendações sob medida e
+                        agilidade, garantindo que cada cliente se sinta ouvido e verdadeiramente bem cuidado.</p>
+                </div>
+                <div class="card-missao revelar">
+                    <h3>Nossa missão</h3>
+                    <p>Promover o autocuidado natural e a beleza autêntica de cada cabelo, priorizando ingredientes
+                        botânicos com compromisso firme de <strong>não realizar testes em animais
+                            (cruelty-free)</strong> e total transparência socioambiental.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== Ingredientes ==================== -->
+        <section class="secao secao--alt">
+            <div class="secao__interna">
+                <div class="cabecalho-secao">
+                    <p class="eyebrow">Fórmulas</p>
+                    <h2 class="titulo-secao">Linha de tratamento botânica</h2>
+                    <p class="subtitulo-secao">Shampoo, condicionador, máscara e creme de pentear desenvolvidos com
+                        fórmulas de alta performance à base de:</p>
+                </div>
+                <ul class="tags revelar">
+                    <li class="tag">Aloe Vera</li>
+                    <li class="tag">Argan</li>
+                    <li class="tag">Karité</li>
+                    <li class="tag">Coco</li>
+                    <li class="tag">Jojoba</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ==================== Fluxo operacional ==================== -->
+        <section class="secao">
+            <div class="secao__interna">
+                <div class="cabecalho-secao">
+                    <p class="eyebrow">Processo</p>
+                    <h2 class="titulo-secao">Fluxo operacional rigoroso</h2>
+                    <p class="subtitulo-secao">Do fornecimento ético ao pós-venda.</p>
+                </div>
+                <ol class="fluxo revelar">
+                    <li>Fornecedor</li>
+                    <li>Recebimento</li>
+                    <li>Armazenamento</li>
+                    <li>Produção</li>
+                    <li>Controle de qualidade</li>
+                    <li>Embalagem &amp; estoque</li>
+                    <li>Venda &amp; entrega</li>
+                    <li>Pós-venda</li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- ==================== Diagnóstico capilar ==================== -->
+        <section class="secao secao--verde-claro" id="diagnostico">
+            <div class="secao__interna">
+                <div class="cabecalho-secao">
+                    <p class="eyebrow">Sob medida</p>
+                    <h2 class="titulo-secao">Diagnóstico capilar Florae</h2>
+                    <p class="subtitulo-secao">Quatro perguntas rápidas e montamos a rotina botânica ideal para o seu
+                        cabelo — com os produtos certos, na ordem certa.</p>
+                </div>
+
+                <div class="quiz revelar" id="quiz">
+                    <!-- Progresso -->
+                    <div class="quiz__progresso" id="quiz-progresso">
+                        <div class="quiz__barra">
+                            <div class="quiz__barra-preenchida" id="quiz-barra"></div>
+                        </div>
+                        <p class="quiz__contador" id="quiz-contador">Pergunta 1 de 4</p>
+                    </div>
+
+                    <!-- As perguntas são montadas pelo script a partir de PERGUNTAS -->
+                    <div id="quiz-palco" role="group" aria-live="polite"></div>
+
+                    <div class="quiz__navegacao" id="quiz-navegacao">
+                        <button type="button" class="btn btn--secundario" id="quiz-voltar">Voltar</button>
+                        <button type="button" class="btn btn--primario" id="quiz-avancar">Continuar</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== Catálogo ==================== -->
+        <section class="secao" id="catalogo">
+            <div class="secao__interna">
+                <div class="cabecalho-secao">
+                    <p class="eyebrow">E-commerce</p>
+                    <h2 class="titulo-secao">Catálogo Florae</h2>
+                    <p class="subtitulo-secao">Clique na imagem para ver os ingredientes ou adicione direto ao carrinho.
+                    </p>
+                </div>
+
+                <div class="grid-produtos" id="grid-produtos">
+
+                    <article class="card-produto revelar" data-nome="Florae Raiz Viva" data-categoria="Shampoo"
+                        data-preco="59.90"
+                        data-ingredientes="Aloe vera (babosa), extrato de alecrim, chá verde e camomila.">
+                        <button type="button" class="card-produto__midia" data-acao="detalhes">
+                            <img src="produto%201.png" alt="Shampoo Florae Raiz Viva" width="324" height="604"
+                                loading="lazy">
+                            <span class="card-produto__lupa" aria-hidden="true">Ver ingredientes</span>
+                            <span class="sr-only">Ver ingredientes do Florae Raiz Viva</span>
+                        </button>
+                        <div class="card-produto__info">
+                            <h3>Florae Raiz Viva</h3>
+                            <p class="card-produto__categoria">Shampoo</p>
+                            <p class="preco">R$ 59,90</p>
+                            <button type="button" class="btn" data-acao="adicionar">Adicionar ao carrinho</button>
+                        </div>
+                    </article>
+
+                    <article class="card-produto revelar" data-nome="Florae Jardim Suave" data-categoria="Condicionador"
+                        data-preco="64.90"
+                        data-ingredientes="Óleo de coco, manteiga de karité, aloe vera e extrato de lavanda.">
+                        <button type="button" class="card-produto__midia" data-acao="detalhes">
+                            <img src="produto%202.png" alt="Condicionador Florae Jardim Suave" width="313" height="602"
+                                loading="lazy">
+                            <span class="card-produto__lupa" aria-hidden="true">Ver ingredientes</span>
+                            <span class="sr-only">Ver ingredientes do Florae Jardim Suave</span>
+                        </button>
+                        <div class="card-produto__info">
+                            <h3>Florae Jardim Suave</h3>
+                            <p class="card-produto__categoria">Condicionador</p>
+                            <p class="preco">R$ 64,90</p>
+                            <button type="button" class="btn" data-acao="adicionar">Adicionar ao carrinho</button>
+                        </div>
+                    </article>
+
+                    <article class="card-produto revelar" data-nome="Florae Hidratação Botânica"
+                        data-categoria="Máscara hidratante" data-preco="79.90"
+                        data-ingredientes="Aloe vera, óleo de argan, óleo de abacate e manteiga de karité.">
+                        <button type="button" class="card-produto__midia" data-acao="detalhes">
+                            <img src="produto%203.png" alt="Máscara Florae Hidratação Botânica" width="324" height="604"
+                                loading="lazy">
+                            <span class="card-produto__lupa" aria-hidden="true">Ver ingredientes</span>
+                            <span class="sr-only">Ver ingredientes do Florae Hidratação Botânica</span>
+                        </button>
+                        <div class="card-produto__info">
+                            <h3>Florae Hidratação Botânica</h3>
+                            <p class="card-produto__categoria">Máscara hidratante</p>
+                            <p class="preco">R$ 79,90</p>
+                            <button type="button" class="btn" data-acao="adicionar">Adicionar ao carrinho</button>
+                        </div>
+                    </article>
+
+                    <article class="card-produto revelar" data-nome="Florae Definição Natural"
+                        data-categoria="Creme de pentear" data-preco="49.90"
+                        data-ingredientes="Aloe vera, óleo de coco, manteiga de murumuru e extrato de linhaça.">
+                        <button type="button" class="card-produto__midia" data-acao="detalhes">
+                            <img src="produto%204.jfif" alt="Creme de pentear Florae Definição Natural" width="447" height="642" loading="lazy">
+                            <span class="card-produto__lupa" aria-hidden="true">Ver ingredientes</span>
+                            <span class="sr-only">Ver ingredientes do Florae Definição Natural</span>
+                        </button>
+                        <div class="card-produto__info">
+                            <h3>Florae Definição Natural</h3>
+                            <p class="card-produto__categoria">Creme de pentear</p>
+                            <p class="preco">R$ 49,90</p>
+                            <button type="button" class="btn" data-acao="adicionar">Adicionar ao carrinho</button>
+                        </div>
+                    </article>
+
+                    <article class="card-produto revelar" data-nome="Gotas de Florae"
+                        data-categoria="Sérum capilar reparador" data-preco="69.90"
+                        data-ingredientes="Óleo de argan, óleo de jojoba, óleo de semente de uva e vitamina E de origem vegetal.">
+                        <button type="button" class="card-produto__midia" data-acao="detalhes">
+                            <img src="produto%205.jfif" alt="Sérum capilar Gotas de Florae" width="444" height="646"
+                                loading="lazy">
+                            <span class="card-produto__lupa" aria-hidden="true">Ver ingredientes</span>
+                            <span class="sr-only">Ver ingredientes do Gotas de Florae</span>
+                        </button>
+                        <div class="card-produto__info">
+                            <h3>Gotas de Florae</h3>
+                            <p class="card-produto__categoria">Sérum capilar reparador</p>
+                            <p class="preco">R$ 69,90</p>
+                            <button type="button" class="btn" data-acao="adicionar">Adicionar ao carrinho</button>
+                        </div>
+                    </article>
+
+                    <article class="card-produto revelar" data-nome="Florae Raízes Renovadas"
+                        data-categoria="Tônico revitalizante" data-preco="84.90"
+                        data-ingredientes="Extrato de alecrim, hortelã, aloe vera e chá verde.">
+                        <button type="button" class="card-produto__midia" data-acao="detalhes">
+                            <img src="produto%206.jfif" alt="Tônico Florae Raízes Renovadas" width="440" height="644"
+                                loading="lazy">
+                            <span class="card-produto__lupa" aria-hidden="true">Ver ingredientes</span>
+                            <span class="sr-only">Ver ingredientes do Florae Raízes Renovadas</span>
+                        </button>
+                        <div class="card-produto__info">
+                            <h3>Florae Raízes Renovadas</h3>
+                            <p class="card-produto__categoria">Tônico revitalizante</p>
+                            <p class="preco">R$ 84,90</p>
+                            <button type="button" class="btn" data-acao="adicionar">Adicionar ao carrinho</button>
+                        </div>
+                    </article>
+
+                    <article class="card-produto revelar" data-nome="Florae Purificação Natural"
+                        data-categoria="Esfoliante para o couro cabeludo" data-preco="52.90"
+                        data-ingredientes="Açúcar demerara, aloe vera, óleo de jojoba e extrato de hortelã.">
+                        <button type="button" class="card-produto__midia" data-acao="detalhes">
+                            <img src="produto%207.jfif" alt="Esfoliante Florae Purificação Natural" width="645" height="531" loading="lazy">
+                            <span class="card-produto__lupa" aria-hidden="true">Ver ingredientes</span>
+                            <span class="sr-only">Ver ingredientes do Florae Purificação Natural</span>
+                        </button>
+                        <div class="card-produto__info">
+                            <h3>Florae Purificação Natural</h3>
+                            <p class="card-produto__categoria">Esfoliante para o couro cabeludo</p>
+                            <p class="preco">R$ 52,90</p>
+                            <button type="button" class="btn" data-acao="adicionar">Adicionar ao carrinho</button>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== Expansões futuras ==================== -->
+        <section class="secao expansoes">
+            <div class="secao__interna">
+                <div class="cabecalho-secao">
+                    <p class="eyebrow">O que vem por aí</p>
+                    <h2 class="titulo-secao">Futuras expansões da marca</h2>
+                    <p class="subtitulo-secao">Transformando a Florae em uma marca completa de autocuidado, sempre sob o
+                        conceito de “beleza que nasce da natureza”.</p>
+                </div>
+                <ul class="grid-expansoes revelar">
+                    <li class="card-expansao">
+                        <span class="card-expansao__icone" aria-hidden="true">💅</span>
+                        <h3>Unhas</h3>
+                        <p>Fortalecedores, óleos e hidratantes veganos para cutículas.</p>
+                    </li>
+                    <li class="card-expansao">
+                        <span class="card-expansao__icone" aria-hidden="true">💄</span>
+                        <h3>Maquiagem</h3>
+                        <p>Produtos leves, naturais e conscientes para o dia a dia.</p>
+                    </li>
+                    <li class="card-expansao">
+                        <span class="card-expansao__icone" aria-hidden="true">🧴</span>
+                        <h3>Corpo</h3>
+                        <p>Hidratantes, sabonetes, esfoliantes e óleos corporais.</p>
+                    </li>
+                    <li class="card-expansao">
+                        <span class="card-expansao__icone" aria-hidden="true">🌸</span>
+                        <h3>Perfumaria &amp; bem-estar</h3>
+                        <p>Body splash, águas perfumadas e itens para relaxamento.</p>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ==================== Modelos ==================== -->
+        <section class="secao" id="modelos">
+            <div class="secao__interna">
+                <div class="cabecalho-secao">
+                    <p class="eyebrow">Campanha</p>
+                    <h2 class="titulo-secao">Nossas modelos</h2>
+                    <p class="subtitulo-secao">Cabelos reais, texturas diferentes, o mesmo cuidado botânico.</p>
+                </div>
+
+                <div class="carrossel revelar" id="carrossel" aria-roledescription="carrossel"
+                    aria-label="Modelos Florae">
+                    <button type="button" class="carrossel__seta carrossel__seta--ant" id="carrossel-ant"
+                        aria-label="Modelo anterior">
+                        <span aria-hidden="true"></span>
+                    </button>
+
+                    <div class="carrossel__palco" id="carrossel-palco">
+                        <figure class="slide">
+                            <img src="modelo1.jpg" alt="Modelo da campanha Florae" width="1408" height="938"
+                                loading="lazy">
+                        </figure>
+                        <figure class="slide">
+                            <img src="modelo2.jpg" alt="Modelo da campanha Florae" width="1366" height="2048"
+                                loading="lazy">
+                        </figure>
+                        <figure class="slide">
+                            <img src="modelo3.jpg" alt="Modelo da campanha Florae" width="1366" height="2048"
+                                loading="lazy">
+                        </figure>
+                        <figure class="slide">
+                            <img src="modelo4.jpg" alt="Modelo da campanha Florae" width="1366" height="2048"
+                                loading="lazy">
+                        </figure>
+                    </div>
+
+                    <button type="button" class="carrossel__seta carrossel__seta--prox" id="carrossel-prox"
+                        aria-label="Próxima modelo">
+                        <span aria-hidden="true"></span>
+                    </button>
+
+                    <div class="carrossel__pontos" id="carrossel-pontos" role="tablist"
+                        aria-label="Escolher modelo"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== Newsletter ==================== -->
+        <section class="secao secao--alt" id="contato">
+            <div class="secao__interna">
+                <div class="cabecalho-secao">
+                    <p class="eyebrow">Fique por dentro</p>
+                    <h2 class="titulo-secao">Receba novidades da Florae</h2>
+                    <p class="subtitulo-secao">Lançamentos, dicas de cuidado capilar e ofertas exclusivas. Sem spam.</p>
+                </div>
+                <form class="newsletter-form" id="form-newsletter" novalidate>
+                    <label class="sr-only" for="email-newsletter">Seu e-mail</label>
+                    <input type="email" id="email-newsletter" name="email" placeholder="seu@email.com" required
+                        autocomplete="email">
+                    <button type="submit" class="btn btn--primario">Inscrever</button>
+                </form>
+                <p class="aviso-form" id="aviso-newsletter" role="status" aria-live="polite"></p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== Rodapé ==================== -->
+    <footer class="rodape">
+        <div class="rodape__grid">
             <div>
-                <h2 class="section-title" style="text-align: left;">A Florae</h2>
-                <p>A Florae é uma marca de cuidados capilares veganos inspirada na natureza. Criada para unir beleza, autocuidado e sustentabilidade, oferece produtos que valorizam diferentes tipos de cabelo e tornam o cuidado diário mais leve e especial.</p>
-                <p style="margin-top: 15px;">Nosso atendimento foca na escuta ativa, comunicação humanizada, recomendações sob medida e agilidade, garantindo que cada cliente se sinta ouvido e verdadeiramente bem cuidado.</p>
+                <h3>Florae Cosméticos</h3>
+                <p>Beleza que nasce da natureza. Cuidados capilares veganos, cruelty-free e sustentáveis.</p>
             </div>
-            <div class="card-missao">
-                <h3 style="color: var(--verde-escuro); margin-bottom: 12px; font-size: 1.4rem;">Nossa Missão</h3>
-                <p>Promover o autocuidado natural e a beleza autêntica de cada cabelo, priorizando ingredientes botânicos com compromisso firme de <strong>não realizar testes em animais (Cruelty-Free)</strong> e total transparência socioambiental.</p>
+            <div>
+                <h3>Navegue</h3>
+                <ul>
+                    <li><a href="#sobre">A marca</a></li>
+                    <li><a href="#diagnostico">Diagnóstico capilar</a></li>
+                    <li><a href="#catalogo">Catálogo</a></li>
+                    <li><a href="#modelos">Modelos</a></li>
+                </ul>
             </div>
-        </div>
-    </section>
-
-    <!-- Ingredientes e Linha de Tratamento -->
-    <section class="ingredientes-container">
-        <h2 class="section-title">Linha de Tratamento Botânica</h2>
-        <p>Shampoo, Condicionador, Máscara e Creme de Pentear desenvolvidos com fórmulas de alta performance à base de:</p>
-        <div class="ingredientes-tags">
-            <span class="tag">Aloe Vera</span>
-            <span class="tag">Argan</span>
-            <span class="tag">Karité</span>
-            <span class="tag">Coco</span>
-            <span class="tag">Jojoba</span>
-        </div>
-    </section>
-
-    <!-- Fluxo Operacional -->
-    <section>
-        <h2 class="section-title">Fluxo Operacional Rigoroso</h2>
-        <p style="text-align: center; margin-bottom: 10px; font-size: 0.95rem;">Do fornecimento ético ao pós-venda:</p>
-        <div class="fluxo-container">
-            <div class="fluxo-passo">1. Fornecedor</div>
-            <div class="fluxo-passo">2. Recebimento</div>
-            <div class="fluxo-passo">3. Armazenamento</div>
-            <div class="fluxo-passo">4. Produção</div>
-            <div class="fluxo-passo">5. Controle de Qualidade</div>
-            <div class="fluxo-passo">6. Embalagem & Estoque</div>
-            <div class="fluxo-passo">7. Venda & Entrega</div>
-            <div class="fluxo-passo">8. Pós-venda</div>
-        </div>
-    </section>
-
-    <!-- Seção Diagnóstico Capilar -->
-    <section id="diagnostico" class="diagnostico-section">
-        <h2 class="section-title">Diagnóstico Capilar Florae</h2>
-        <p>Descubra o tratamento perfeito para as necessidades do seu cabelo com a nossa recomendação sob medida.</p>
-        
-        <div class="quiz-box">
-            <label for="situacao-cabelo" style="font-weight: 500; display: block; text-align: left;">Selecione a situação atual do seu cabelo:</label>
-            <select id="situacao-cabelo">
-                <option value="">-- Escolha uma opção --</option>
-                <option value="quebradicos">Cabelos quebradiços e danificados</option>
-                <option value="ressecados">Cabelos muito ressecados e opacos</option>
-                <option value="oleosos">Couro cabeludo oleoso e raiz pesada</option>
-                <option value="cacheados">Cacheados ou crespos precisando de definição</option>
-            </select>
-            <button class="btn-quiz" onclick="realizarDiagnostico()">Descobrir Meu Kit Ideal</button>
-            <div id="resultado-diagnostico"></div>
-        </div>
-    </section>
-
-    <!-- Catálogo de E-commerce Substituído -->
-    <section id="catalogo">
-        <h2 class="section-title">Catálogo E-commerce</h2>
-        <p style="text-align: center; margin-bottom: 10px;">Clique na imagem para ver os ingredientes ou adicione ao carrinho:</p>
-        <div class="grid-cards">
-            
-            <div class="card">
-                <div class="produto-img" style="background-image: url('produto 1.png')" onclick="abrirModalProduto('Florae Raiz Viva — Shampoo', 'Ingredientes: aloe vera (babosa), extrato de alecrim, chá verde e camomila.')" title="Clique para detalhes"></div>
-                <div class="produto-info">
-                    <h3>Florae Raiz Viva</h3>
-                    <p>Shampoo</p>
-                    <span class="preco">R$ 59,90</span>
-                </div>
-                <button onclick="adicionarItem('Florae Raiz Viva', 59.90)">Adicionar</button>
-            </div>
-
-            <div class="card">
-                <div class="produto-img" style="background-image: url('produto 2.png')" onclick="abrirModalProduto('Florae Jardim Suave — Condicionador', 'Ingredientes: óleo de coco, manteiga de karité, aloe vera e extrato de lavanda.')" title="Clique para detalhes"></div>
-                <div class="produto-info">
-                    <h3>Florae Jardim Suave</h3>
-                    <p>Condicionador</p>
-                    <span class="preco">R$ 64,90</span>
-                </div>
-                <button onclick="adicionarItem('Florae Jardim Suave', 64.90)">Adicionar</button>
-            </div>
-
-            <div class="card">
-                <div class="produto-img" style="background-image: url('produto 3.png')" onclick="abrirModalProduto('Florae Hidratação Botânica — Máscara Hidratante', 'Ingredientes: aloe vera, óleo de argan, óleo de abacate e manteiga de karité.')" title="Clique para detalhes"></div>
-                <div class="produto-info">
-                    <h3>Florae Hidratação Botânica</h3>
-                    <p>Máscara Hidratante</p>
-                    <span class="preco">R$ 79,90</span>
-                </div>
-                <button onclick="adicionarItem('Florae Hidratação Botânica', 79.90)">Adicionar</button>
-            </div>
-
-            <div class="card">
-                <div class="produto-img" style="background-image: url('produto 4.jfif')" onclick="abrirModalProduto('Florae Definição Natural — Creme de Pentear', 'Ingredientes: aloe vera, óleo de coco, manteiga de murumuru e extrato de linhaça.')" title="Clique para detalhes"></div>
-                <div class="produto-info">
-                    <h3>Florae Definição Natural</h3>
-                    <p>Creme de Pentear</p>
-                    <span class="preco">R$ 49,90</span>
-                </div>
-                <button onclick="adicionarItem('Florae Definição Natural', 49.90)">Adicionar</button>
-            </div>
-
-            <div class="card">
-                <div class="produto-img" style="background-image: url('produto 5.jfif')" onclick="abrirModalProduto('Florae Gotas de Florae — Sérum Capilar Reparador', 'Ingredientes: óleo de argan, óleo de jojoba, óleo de semente de uva e vitamina E de origem vegetal.')" title="Clique para detalhes"></div>
-                <div class="produto-info">
-                    <h3>Florae Gotas de Florae</h3>
-                    <p>Sérum Capilar Reparador</p>
-                    <span class="preco">R$ 69,90</span>
-                </div>
-                <button onclick="adicionarItem('Florae Gotas de Florae', 69.90)">Adicionar</button>
-            </div>
-
-            <div class="card">
-                <div class="produto-img" style="background-image: url('produto 6.jfif')" onclick="abrirModalProduto('Florae Raízes Renovadas — Tônico Revitalizante', 'Ingredientes: extrato de alecrim, hortelã, aloe vera e chá verde.')" title="Clique para detalhes"></div>
-                <div class="produto-info">
-                    <h3>Florae Raízes Renovadas</h3>
-                    <p>Tônico Revitalizante</p>
-                    <span class="preco">R$ 84,90</span>
-                </div>
-                <button onclick="adicionarItem('Florae Raízes Renovadas', 84.90)">Adicionar</button>
-            </div>
-
-            <div class="card">
-                <div class="produto-img" style="background-image: url('produto 7.jfif')" onclick="abrirModalProduto('Florae Purificação Natural — Esfoliante para o Couro Cabeludo', 'Ingredientes: açúcar demerara, aloe vera, óleo de jojoba e extrato de hortelã.')" title="Clique para detalhes"></div>
-                <div class="produto-info">
-                    <h3>Florae Purificação Natural</h3>
-                    <p>Esfoliante para o Couro Cabeludo</p>
-                    <span class="preco">R$ 52,90</span>
-                </div>
-                <button onclick="adicionarItem('Florae Purificação Natural', 52.90)">Adicionar</button>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- Expansões Futuras -->
-    <section class="expansoes">
-        <h2 class="section-title">Futuras Expansões da Marca</h2>
-        <p>Transformando a Florae em uma marca completa de autocuidado com o conceito de “Beleza que nasce da natureza”:</p>
-        <div class="grid-expansoes">
-            <div class="exp-card">
-                <h3>Unhas</h3>
-                <p>Fortencedores, óleos e hidratantes para cutículas veganos.</p>
-            </div>
-            <div class="exp-card">
-                <h3>Maquiagem</h3>
-                <p>Produtos leves, naturais e conscientes para o dia a dia.</p>
-            </div>
-            <div class="exp-card">
-                <h3>Corpo</h3>
-                <p>Hidratantes, sabonetes, esfoliantes e óleos corporais.</p>
-            </div>
-            <div class="exp-card">
-                <h3>Perfumaria & Bem-estar</h3>
-                <p>Body splash, águas perfumadas e itens para relaxamento.</p>
+            <div>
+                <h3>Atendimento</h3>
+                <ul>
+                    <li><a href="mailto:contato@florae.com.br">contato@florae.com.br</a></li>
+                    <li><a href="tel:+551140028922">(11) 4002-8922</a></li>
+                    <li>Seg. a sex., 9h às 18h</li>
+                </ul>
             </div>
         </div>
-    </section>
-
-    <!-- Seção de Modelos -->
-    <section id="modelos">
-        <h2 class="section-title">Nossas Modelos</h2>
-        <div class="grid-cards">
-            <div class="card" style="padding:10px;"><img src="modelo1.jpg" class="foto-modelo" alt="Modelo 1"></div>
-            <div class="card" style="padding:10px;"><img src="modelo2.jpg" class="foto-modelo" alt="Modelo 2"></div>
-            <div class="card" style="padding:10px;"><img src="modelo3.jpg" class="foto-modelo" alt="Modelo 3"></div>
-            <div class="card" style="padding:10px;"><img src="modelo4.jpg" class="foto-modelo" alt="Modelo 4"></div>
-        </div>
-    </section>
-
-    <!-- Carrinho Modal -->
-    <div id="cart-modal">
-        <h3>Seu Carrinho</h3>
-        <div id="cart-items" style="max-height: 150px; overflow-y: auto; margin-bottom: 10px;">
-            <p style="color: #888; font-size: 0.9rem;">O carrinho está vazio.</p>
-        </div>
-        <div class="cart-total">Total: R$ <span id="cart-total-value">0,00</span></div>
-        <button class="btn-checkout" onclick="finalizarCompra()">Finalizar Pagamento</button>
-    </div>
-
-    <!-- Modal Dinâmico de Descrição de Produto -->
-    <div id="produto-modal">
-        <div class="produto-modal-content">
-            <span class="fechar-produto" onclick="fecharModalProduto()">&times;</span>
-            <h3 id="modal-produto-titulo" style="color: var(--verde-escuro); margin-bottom: 15px; border-bottom: 1px solid #eee; padding-bottom: 10px;"></h3>
-            <p id="modal-produto-descricao" style="color: #444; font-size: 0.95rem;"></p>
-        </div>
-    </div>
-
-    <!-- Footer -->
-    <footer>
-        <p>&copy; 2026 Florae Cosméticos. Todos os direitos reservados. Beleza que nasce da natureza.</p>
+        <p class="rodape__base">&copy; <span id="ano-atual">2026</span> Florae Cosméticos. Todos os direitos
+            reservados.</p>
     </footer>
 
-    <!-- Script de Funcionalidades -->
-    <script>
-        let carrinho = [];
+    <!-- ==================== Carrinho ==================== -->
+    <div class="overlay" id="overlay" hidden></div>
 
-        function toggleCart() {
-            const modal = document.getElementById('cart-modal');
-            modal.style.display = modal.style.display === 'block' ? 'none' : 'block';
-        }
+    <aside class="carrinho" id="carrinho" role="dialog" aria-modal="true" aria-labelledby="titulo-carrinho"
+        aria-hidden="true">
+        <div class="carrinho__topo">
+            <h2 id="titulo-carrinho">Seu carrinho</h2>
+            <button type="button" class="btn-fechar" data-fechar="carrinho" aria-label="Fechar carrinho">&times;</button>
+        </div>
+        <div class="carrinho__itens" id="carrinho-itens"></div>
+        <div class="carrinho__rodape">
+            <p class="carrinho__total"><span>Total</span> <span id="carrinho-total">R$ 0,00</span></p>
+            <button type="button" class="btn btn--primario btn--bloco" id="btn-finalizar">Finalizar pagamento</button>
+        </div>
+    </aside>
 
-        function adicionarItem(nomeProduto, precoProduto) {
-            carrinho.push({ nome: nomeProduto, preco: precoProduto });
-            atualizarCarrinho();
-        }
+    <!-- ==================== Modal de produto ==================== -->
+    <div class="modal" id="modal-produto" role="dialog" aria-modal="true" aria-labelledby="modal-titulo"
+        aria-hidden="true">
+        <div class="modal__conteudo">
+            <button type="button" class="btn-fechar" data-fechar="modal" aria-label="Fechar">&times;</button>
+            <h2 id="modal-titulo"></h2>
+            <p class="modal__categoria" id="modal-categoria"></p>
+            <p class="modal__ingredientes" id="modal-ingredientes"></p>
+            <button type="button" class="btn btn--primario btn--bloco" id="modal-adicionar">Adicionar ao
+                carrinho</button>
+        </div>
+    </div>
 
-        function removerItem(index) {
-            carrinho.splice(index, 1);
-            atualizarCarrinho();
-        }
+    <!-- ==================== Toast ==================== -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-        function atualizarCarrinho() {
-            document.getElementById('cart-count').innerText = carrinho.length;
-            const container = document.getElementById('cart-items');
-            
-            if (carrinho.length === 0) {
-                container.innerHTML = '<p style="color: #888; font-size: 0.9rem;">O carrinho está vazio.</p>';
-                document.getElementById('cart-total-value').innerText = '0,00';
-                return;
-            }
-
-            let total = 0;
-            container.innerHTML = carrinho.map((item, index) => {
-                total += item.preco;
-                return `
-                    <div class="cart-item">
-                        <span>${item.nome} - R$ ${item.preco.toFixed(2).replace('.', ',')}</span>
-                        <button class="btn-remover" onclick="removerItem(${index})">X</button>
-                    </div>
-                `;
-            }).join('');
-
-            document.getElementById('cart-total-value').innerText = total.toFixed(2).replace('.', ',');
-        }
-
-        function realizarDiagnostico() {
-            const select = document.getElementById('situacao-cabelo');
-            const resultado = document.getElementById('resultado-diagnostico');
-            const valor = select.value;
-
-            if (!valor) {
-                resultado.innerHTML = '<span style="color: #d9534f;">Por favor, selecione uma situação para receber sua recomendação.</span>';
-                return;
-            }
-
-            let recomendacao = '';
-            if (valor === 'quebradicos') {
-                recomendacao = '🌿 Recomendação para cabelos quebradiços: <strong>Kit Completo Florae + Tônico Revitalizante</strong> para fortalecer a fibra desde a raiz.';
-            } else if (valor === 'ressecados') {
-                recomendacao = '🌿 Recomendação para cabelos ressecados: <strong>Máscara de Hidratação Intensiva + Sérum Capilar Reparador</strong> para máxima emoliência e brilho.';
-            } else if (valor === 'oleosos') {
-                recomendacao = '🌿 Recomendação para couro cabeludo oleoso: <strong>Esfoliante para o Couro Cabeludo + Shampoo Botânico</strong> para uma limpeza purificante equilibrada.';
-            } else if (valor === 'cacheados') {
-                recomendacao = '🌿 Recomendação para cacheados/crespos: <strong>Creme de Pentear + Máscara de Hidratação</strong> para definição duradoura e zero frizz.';
-            }
-
-            resultado.innerHTML = `<div style="margin-top: 15px; padding: 15px; background: #fff; border-radius: 8px; border: 1px solid var(--dourado);">${recomendacao}</div>`;
-        }
-
-        function finalizarCompra() {
-            if (carrinho.length === 0) {
-                alert('Seu carrinho está vazio!');
-                return;
-            }
-            let totalFinal = document.getElementById('cart-total-value').innerText;
-            alert(`Redirecionando para o ambiente de pagamento seguro...\n\nValor total: R$ ${totalFinal}\nPagamento simulado processado com sucesso! Obrigado por escolher a Florae.`);
-            carrinho = [];
-            atualizarCarrinho();
-            toggleCart();
-        }
-
-        // Funções para o Modal de Produto
-        function abrirModalProduto(titulo, descricao) {
-            document.getElementById('modal-produto-titulo').innerText = titulo;
-            document.getElementById('modal-produto-descricao').innerText = descricao;
-            document.getElementById('produto-modal').style.display = 'flex';
-        }
-
-        function fecharModalProduto() {
-            document.getElementById('produto-modal').style.display = 'none';
-        }
-
-        // Fechar modal ao clicar fora dele
-        window.onclick = function(event) {
-            let modalProduto = document.getElementById('produto-modal');
-            if (event.target == modalProduto) {
-                modalProduto.style.display = "none";
-            }
-        }
-    </script>
+    <script src="script.js" defer></script>
 </body>
+
 </html>
