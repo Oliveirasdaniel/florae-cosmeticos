@@ -247,18 +247,51 @@
 
     $('#abrir-carrinho').addEventListener('click', () => abrirCamada(elCarrinho));
 
+    const pedido = document.createElement('dialog');
+    pedido.className = 'pedido';
+    pedido.setAttribute('aria-labelledby', 'pedido-titulo');
+    document.body.append(pedido);
     $('#btn-finalizar').addEventListener('click', () => {
-        if (carrinho.length === 0) {
-            toast('Seu carrinho está vazio.');
-            return;
-        }
-        const total = moeda.format(totalCarrinho());
-        carrinho = [];
-        atualizarCarrinho();
+        if (!carrinho.length) return toast('Seu carrinho está vazio.');
         fecharCamada();
-        window.alert(
-            `Pagamento simulado processado com sucesso!\n\nValor total: ${total}\n\nObrigado por escolher a Florae.`
-        );
+        pedido.innerHTML = `
+            <p class="eyebrow">Simulação · Sem cobrança</p>
+            <h2 id="pedido-titulo">Separação do pedido</h2>
+            <p>Confira os produtos e marque cada item separado.</p>
+            <div class="conferencia"></div>
+            <p class="quiz__total"><span>Total</span><span>${moeda.format(totalCarrinho())}</span></p>
+            <p role="status"></p>
+            <button class="btn btn--primario btn--bloco" disabled>Concluir separação</button>
+            <button class="btn btn--secundario btn--bloco">Voltar ao carrinho</button>`;
+        const [concluir, voltar] = $$('button', pedido);
+        const status = $('[role=status]', pedido);
+        function conferir() {
+            const quantidade = $$('input:checked', pedido).length;
+            status.textContent = quantidade + ' de ' + carrinho.length + ' itens conferidos';
+            concluir.disabled = quantidade !== carrinho.length;
+        }
+        carrinho.forEach(item => {
+            const linha = document.createElement('label');
+            const check = document.createElement('input');
+            check.type = 'checkbox';
+            check.onchange = conferir;
+            linha.append(check, item.qtd + ' × ' + item.nome);
+            $('.conferencia', pedido).append(linha);
+        });
+        conferir();
+        voltar.onclick = () => { pedido.close(); abrirCamada(elCarrinho); };
+        concluir.onclick = () => {
+            carrinho = [];
+            atualizarCarrinho();
+            $('#pedido-titulo').textContent = 'Pedido pronto para entrega';
+            $('h2 + p', pedido).textContent = 'Simulação concluída. Nenhuma compra foi realizada.';
+            $$('input', pedido).forEach(input => { input.disabled = true; });
+            concluir.hidden = true;
+            voltar.textContent = 'Encerrar demonstração';
+            voltar.onclick = () => pedido.close();
+            voltar.focus();
+        };
+        pedido.showModal();
     });
 
     /* ---------- Catálogo: detalhes e adicionar ---------- */
@@ -309,6 +342,8 @@
 
     /* Catálogo em forma de dados: o quiz só recomenda produtos que existem de fato. */
     const PRODUTOS = {
+        brisa: { nome: 'Florae Brisa Botânica', categoria: 'Spray revitalizante', preco: 45.90 },
+        orvalho: { nome: 'Florae Orvalho Dourado', categoria: 'Óleo capilar', preco: 54.90 },
         shampoo: { nome: 'Florae Raiz Viva', categoria: 'Shampoo', preco: 59.90, passo: 'Lavagem' },
         condicionador: { nome: 'Florae Jardim Suave', categoria: 'Condicionador', preco: 52.90, passo: 'Condicionamento' },
         mascara: { nome: 'Florae Hidratação Botânica', categoria: 'Máscara hidratante', preco: 69.90, passo: 'Tratamento profundo' },
@@ -372,7 +407,7 @@
         quebra: 'que pede reconstrução das pontas',
         ressecamento: 'com sede de hidratação',
         frizz: 'em busca de definição e controle do frizz',
-        queda: 'que precisa de estímulo na raiz'
+        queda: 'com foco no cuidado da raiz'
     };
 
     const quiz = $('#quiz');
@@ -387,7 +422,9 @@
     const respostas = {};
     let etapa = 0;
 
+    let temporizador;
     function renderizarEtapa() {
+        clearTimeout(temporizador);
         const pergunta = PERGUNTAS[etapa];
 
         progresso.hidden = false;
@@ -438,7 +475,8 @@
                 btnAvancar.disabled = false;
 
                 // Escolheu: o quiz segue sozinho, sem exigir um segundo clique.
-                setTimeout(avancar, 280);
+                clearTimeout(temporizador);
+                temporizador = setTimeout(avancar, 280);
             });
 
             lista.appendChild(botao);
@@ -452,11 +490,70 @@
             etapa === PERGUNTAS.length - 1 ? 'Ver meu kit ideal' : 'Continuar';
     }
 
-    function calcularKit() {
+    // A Flora reconhece termos do catálogo no navegador. O relato não é salvo.
+    const flora = $('#flora');
+    const relato = $('#relato');
+    const exemplo = 'Meu cabelo é cacheado, tenho frizz e quero gastar até R$ 170.';
+    $('#exemplo').onclick = () => {
+        relato.value = exemplo;
+        relato.focus();
+    };
+
+    const termos = {
+        tipo: { cacheado: /cach[oe]|cachead/, crespo: /cresp/, ondulado: /ondulad|ondas/, liso: /lis[oa]\b/ },
+        preocupacao: {
+            frizz: /friz|defini|arrepiad/, ressecamento: /resseca|sem brilho|hidrat|secos?\b/,
+            quebra: /quebr|pontas duplas|danific/, queda: /queda|caindo|pouco volume/
+        },
+        raiz: { oleosa: /oleos/, seca: /raiz seca|repuxando/, normal: /equilibrad|raiz normal/ },
+        quimica: { nenhuma: /sem quimica|natural\b/, descoloracao: /descolor|luzes|mechas/,
+            coloracao: /coloracao|tintura|pintad/, alisamento: /alisamento|progressiva|relaxamento/ }
+    };
+
+    flora.onsubmit = (event) => {
+        event.preventDefault();
+        const texto = relato.value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+        const limite = texto.match(/(?:r\$|ate|orcamento(?: de)?|gastar)\s*(?:r\$\s*)?(\d+(?:[.,]\d{1,2})?)\b/) ||
+            texto.match(/(\d+(?:[.,]\d{1,2})?)\s*reais/);
+        const aviso = $('#aviso-flora');
+        aviso.textContent = '';
+        const dados = {};
+        for (const [campo, opcoes] of Object.entries(termos)) {
+            const frase = texto.replace(/(?:sem|nao tenho) (?:frizz|queda|quebra|ressecamento|oleosidade)\b/g, '');
+            const match = Object.keys(opcoes).find(chave => opcoes[chave].test(frase));
+            if (match) dados[campo] = match;
+        }
+        if (!dados.tipo || !dados.preocupacao) {
+            aviso.textContent = !dados.tipo ? 'Seu cabelo é liso, ondulado, cacheado ou crespo? Inclua o tipo na frase.' :
+                'Inclua uma prioridade na frase, como frizz, ressecamento, quebra ou queda.';
+            return;
+        }
+        const teto = limite ? Math.round(Number(limite[1].replace(',', '.')) * 100) : Infinity;
+        if (!limite && /r\$|reais|orcamento|gastar|ate \d/.test(texto)) {
+            aviso.textContent = 'Escreva o limite no formato “até R$ 170”.';
+            return;
+        }
+        const kit = calcularKit(dados, teto);
+        if (!kit.length) {
+            aviso.textContent = 'Nenhum item recomendado cabe nesse valor. O menor preço do catálogo é R$ 45,90.';
+            return;
+        }
+        renderizarResultado(dados, teto);
+    };
+
+    const ordem = ['esfoliante', 'shampoo', 'mascara', 'condicionador', 'tonico', 'creme', 'brisa', 'serum', 'orvalho'];
+    const motivos = {
+        brisa: 'Revitalização entre lavagens', orvalho: 'Acabamento das pontas',
+        shampoo: 'Limpeza dos fios e da raiz', condicionador: 'Desembaraço depois da lavagem',
+        mascara: 'Hidratação do comprimento', creme: 'Definição e controle do frizz',
+        serum: 'Brilho e acabamento das pontas', tonico: 'Cuidado da raiz', esfoliante: 'Limpeza do couro cabeludo'
+    };
+
+    function calcularKit(dados, teto) {
         const pontos = {};
 
         PERGUNTAS.forEach((pergunta) => {
-            const opcao = pergunta.opcoes.find((o) => o.valor === respostas[pergunta.id]);
+            const opcao = pergunta.opcoes.find((o) => o.valor === dados[pergunta.id]);
             if (!opcao) return;
             Object.keys(opcao.pesos).forEach((id) => {
                 pontos[id] = (pontos[id] || 0) + opcao.pesos[id];
@@ -466,16 +563,37 @@
         // Shampoo e condicionador são a base de qualquer rotina.
         const base = ['shampoo', 'condicionador'];
 
+        if (dados.preocupacao === 'frizz') pontos.brisa = 3;
+        if (dados.preocupacao === 'ressecamento') pontos.orvalho = 3;
         const tratamentos = Object.keys(pontos)
             .filter((id) => base.indexOf(id) === -1)
             .sort((a, b) => pontos[b] - pontos[a])
             .slice(0, 2);
 
-        return base.concat(tratamentos);
+        // Se o kit completo não couber, priorize o cuidado solicitado.
+        const candidatos = base.concat(tratamentos);
+        const custo = id => Math.round(PRODUTOS[id].preco * 100);
+        if (candidatos.reduce((s, id) => s + custo(id), 0) > teto) {
+            const foco = { frizz: 'creme', ressecamento: 'mascara', quebra: 'serum', queda: 'tonico' };
+            if (dados.preocupacao === "ressecamento" && teto < custo("mascara")) candidatos.unshift("orvalho");
+            candidatos.unshift(foco[dados.preocupacao]);
+            if (dados.preocupacao === 'frizz') candidatos.push('brisa');
+            if (dados.preocupacao === 'ressecamento') candidatos.push('orvalho');
+        }
+        const kit = new Set();
+        for (const id of candidatos) {
+            if (!kit.has(id) && custo(id) <= teto && kit.size < 4) {
+                kit.add(id);
+                teto -= custo(id);
+            }
+        }
+        return ordem.filter(id => kit.has(id));
     }
 
-    function renderizarResultado() {
-        const kit = calcularKit();
+    function renderizarResultado(dados = respostas, teto = Infinity) {
+        const kit = calcularKit(dados, teto);
+        flora.hidden = true;
+        quiz.scrollIntoView({block: 'start'});
         const total = kit.reduce((soma, id) => soma + PRODUTOS[id].preco, 0);
 
         progresso.hidden = true;
@@ -486,7 +604,7 @@
 
         const selo = document.createElement('p');
         selo.className = 'eyebrow';
-        selo.textContent = 'Seu resultado';
+        selo.textContent = 'Florae Cosméticos  ·  Cartão de cuidados';
 
         const titulo = document.createElement('h3');
         titulo.className = 'quiz__pergunta';
@@ -495,8 +613,8 @@
         const perfil = document.createElement('p');
         perfil.className = 'quiz__perfil';
         perfil.textContent =
-            `Cabelo ${PERFIL_TIPO[respostas.tipo]} ${PERFIL_FOCO[respostas.preocupacao]}. ` +
-            `Montamos esta rotina em ${kit.length} passos:`;
+            `Cabelo ${PERFIL_TIPO[dados.tipo]} ${PERFIL_FOCO[dados.preocupacao]}. ` +
+            `${Number.isFinite(teto) ? 'Limite de ' + moeda.format(teto / 100) + '.' : ''}`;
 
         palco.append(selo, titulo, perfil);
 
@@ -521,7 +639,7 @@
 
             const detalhe = document.createElement('span');
             detalhe.className = 'quiz__kit-detalhe';
-            detalhe.textContent = `${produto.passo} · ${produto.categoria}`;
+            detalhe.textContent = `${produto.categoria} · ${motivos[id]}`;
 
             texto.append(nome, detalhe);
 
@@ -529,6 +647,10 @@
             preco.className = 'quiz__kit-preco';
             preco.textContent = moeda.format(produto.preco);
 
+            const foto = $$('.card-produto').find(card => card.dataset.nome === produto.nome).querySelector('img').cloneNode();
+            foto.alt = '';
+            foto.loading = 'eager';
+            passo.append(foto);
             item.append(passo, texto, preco);
             lista.appendChild(item);
         });
@@ -557,7 +679,6 @@
         btnKit.addEventListener('click', () => {
             kit.forEach((id) => adicionarItem(PRODUTOS[id].nome, PRODUTOS[id].preco, true));
             atualizarCarrinho();
-            toast(`Kit de ${kit.length} produtos adicionado ao carrinho`);
             abrirCamada(elCarrinho);
         });
 
@@ -567,16 +688,33 @@
         btnRefazer.textContent = 'Refazer diagnóstico';
         btnRefazer.addEventListener('click', () => {
             PERGUNTAS.forEach((p) => { delete respostas[p.id]; });
+            flora.hidden = false;
             etapa = 0;
+            quiz.scrollIntoView({block: 'start'});
             renderizarEtapa();
         });
 
-        acoes.append(btnKit, btnRefazer);
-        rodape.append(linhaTotal, acoes);
+        const imprimir = document.createElement('button');
+        imprimir.type = 'button';
+        imprimir.className = 'btn btn--secundario';
+        imprimir.textContent = 'Imprimir ou salvar PDF';
+        imprimir.onclick = () => {
+            const cartao = palco.cloneNode(true);
+            cartao.id = 'cartao-flora';
+            $('.quiz__acoes', cartao).remove();
+            document.body.append(cartao);
+            window.print();
+            cartao.remove();
+        };
+        const nota = document.createElement('small');
+        nota.textContent = 'Projeto educacional · Espro. Sugestão cosmética simulada. Consulte o rótulo de cada produto antes do uso.';
+        acoes.append(btnKit, imprimir, btnRefazer);
+        rodape.append(linhaTotal, acoes, nota);
         palco.appendChild(rodape);
     }
 
     function avancar() {
+        clearTimeout(temporizador);
         if (!respostas[PERGUNTAS[etapa].id]) return;
 
         if (etapa === PERGUNTAS.length - 1) {
