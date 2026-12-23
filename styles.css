@@ -1738,3 +1738,43 @@ p {
         transition: none;
     }
 }
+
+/* Consulta e cartão de cuidados */
+#quiz { scroll-margin-top: calc(var(--header-h) + 12px); }
+#flora label, .pedido h2 { display:block; font: 600 clamp(1.35rem,3vw,1.8rem)/1.25 'Playfair Display',serif; color:var(--verde); }
+#relato { width:100%; display:block; font:inherit; font-size:1rem; padding:1rem; background:#fcfaf7; color:var(--marrom); border:1px solid #acb7aa; border-radius:var(--radius); margin:1rem 0; resize:vertical; }
+#relato:focus { outline:2px solid var(--verde); }
+#aviso-flora:not(:empty) { margin-top:1rem; color:var(--erro); }
+#flora small, .quiz__resultado-rodape small { display:block; color:var(--texto-suave); margin-top:1rem; font-size:.78rem; }
+.alternativa { display:flex; align-items:center; gap:12px; margin:2rem 0; font-size:.85rem; color:var(--verde); text-align:center; }
+.alternativa::before,.alternativa::after { content:''; flex:1; height:1px; background:var(--dourado-claro); }
+.quiz__kit-passo { display:flex; width:auto; height:auto; background:none; color:var(--verde); gap:10px; }
+.quiz__kit-passo img { width:48px; height:68px; object-fit:contain; border-radius:6px; mix-blend-mode:multiply; }
+.pedido { margin:auto; padding:clamp(1.2rem,4vw,2rem); color:var(--verde); width:min(92vw,480px); border:0; border-radius:var(--radius-lg); }
+.pedido::backdrop { background:rgba(20,31,21,.6); }
+.pedido h2 + p, .pedido [role=status] { font-size:.88rem; margin:.65rem 0; }
+.conferencia { margin:1.2rem 0; }
+.conferencia label { display:flex; align-items:center; gap:.8rem; padding:.85rem 0; border-bottom:1px solid var(--bg-alt); cursor:pointer; }
+.conferencia input { flex:none; width:20px; height:20px; accent-color:var(--verde); }
+.pedido .btn { margin-top:.5rem; }
+.pedido .btn:disabled { opacity:.48; cursor:not-allowed; }
+@media screen and (max-width:560px) {
+    #quiz { padding:1.1rem; }
+    .quiz__kit-item { grid-template-columns:auto 1fr; gap:.3rem .65rem; padding:.75rem; }
+    .quiz__kit-passo { grid-row:span 2; gap:4px; }
+    .quiz__kit-passo img { width:36px; }
+    .quiz__kit-preco { grid-column:2; font-size:.86rem; }
+}
+#cartao-flora { display:none; }
+@media print {
+    body:has(#cartao-flora) > :not(#cartao-flora) { display:none!important; }
+    #cartao-flora { display:block; max-width:165mm; margin:auto; padding:8mm; border:1px solid var(--verde); border-radius:5mm; print-color-adjust:exact; break-inside:avoid; }
+    #cartao-flora .quiz__pergunta { font-size:22pt; }
+    #cartao-flora .quiz__kit-item { padding:2mm; }
+    #cartao-flora .quiz__kit-passo img { height:16mm; }
+}
+.toast { pointer-events:none; }
+.toast:not(.is-visivel) { visibility:hidden; }
+.card-produto__midia img { height:auto; }
+.card-produto__info .eyebrow { font-size:.68rem; margin-bottom:.25rem; color:var(--verde); }
+.card-produto__midia img[src$=".svg"] { object-fit:contain; background:#f0e3d5; }
