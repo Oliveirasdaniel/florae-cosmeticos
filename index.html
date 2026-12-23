@@ -145,7 +145,7 @@
                     pureza do meio ambiente para realçar a sua essência.</p>
                 <div class="hero-acoes">
                     <a href="#catalogo" class="btn btn--primario">Explorar catálogo</a>
-                    <a href="#diagnostico" class="btn btn--claro">Fazer diagnóstico capilar</a>
+                    <a href="#diagnostico" class="btn btn--claro">Consultar a Flora</a>
                 </div>
                 <ul class="selos">
                     <li>100% vegano</li>
@@ -228,12 +228,22 @@
                 <div class="cabecalho-secao">
                     <p class="eyebrow">Sob medida</p>
                     <h2 class="titulo-secao">Diagnóstico capilar Florae</h2>
-                    <p class="subtitulo-secao">Quatro perguntas rápidas e montamos a rotina botânica ideal para o seu
-                        cabelo — com os produtos certos, na ordem certa.</p>
+                    <p class="subtitulo-secao">Conte o que seu cabelo precisa ou responda a quatro perguntas. Leve sua rotina impressa ou em PDF.</p>
                 </div>
 
                 <div class="quiz revelar" id="quiz">
-                    <!-- Progresso -->
+                    <form id="flora">
+                        <p class="eyebrow">Flora · Consultora virtual</p>
+                        <label for="relato">Como está seu cabelo hoje?</label>
+                        <textarea id="relato" maxlength="350" required rows="3" placeholder="Meu cabelo é cacheado, tenho frizz e quero gastar até R$ 170."></textarea>
+                        <div class="quiz__acoes">
+                            <button class="btn btn--primario">Montar minha rotina</button>
+                            <button type="button" id="exemplo" class="btn btn--secundario">Usar exemplo</button>
+                        </div>
+                        <p role="status" id="aviso-flora"></p>
+                        <small>A Flora identifica palavras-chave e combina produtos por regras. Seu texto fica neste navegador.</small>
+                        <p class="alternativa">Ou responda passo a passo</p>
+                    </form>
                     <div class="quiz__progresso" id="quiz-progresso">
                         <div class="quiz__barra">
                             <div class="quiz__barra-preenchida" id="quiz-barra"></div>
@@ -377,6 +387,40 @@
                             <h3>Florae Purificação Natural</h3>
                             <p class="card-produto__categoria">Esfoliante para o couro cabeludo</p>
                             <p class="preco">R$ 52,90</p>
+                            <button type="button" class="btn" data-acao="adicionar">Adicionar ao carrinho</button>
+                        </div>
+                    </article>
+
+                    <article class="card-produto revelar" data-nome="Florae Brisa Botânica"
+                        data-categoria="Spray revitalizante" data-preco="45.90"
+                        data-ingredientes="Conceito com aloe vera, alecrim e lavanda.">
+                        <button type="button" class="card-produto__midia" data-acao="detalhes">
+                            <img src="brisa.svg" alt="Spray revitalizante Florae Brisa Botânica" width="627" height="1254" loading="lazy">
+                            <span class="card-produto__lupa" aria-hidden="true">Ver ingredientes</span>
+                            <span class="sr-only">Ver ingredientes do Florae Brisa Botânica</span>
+                        </button>
+                        <div class="card-produto__info">
+                            <p class="eyebrow">Novo · Conceito</p>
+                            <h3>Florae Brisa Botânica</h3>
+                            <p class="card-produto__categoria">Spray revitalizante</p>
+                            <p class="preco">R$ 45,90</p>
+                            <button type="button" class="btn" data-acao="adicionar">Adicionar ao carrinho</button>
+                        </div>
+                    </article>
+
+                    <article class="card-produto revelar" data-nome="Florae Orvalho Dourado"
+                        data-categoria="Óleo capilar" data-preco="54.90"
+                        data-ingredientes="Conceito com óleos de argan e jojoba.">
+                        <button type="button" class="card-produto__midia" data-acao="detalhes">
+                            <img src="orvalho.svg" alt="Óleo capilar Florae Orvalho Dourado" width="627" height="1254" loading="lazy">
+                            <span class="card-produto__lupa" aria-hidden="true">Ver ingredientes</span>
+                            <span class="sr-only">Ver ingredientes do Florae Orvalho Dourado</span>
+                        </button>
+                        <div class="card-produto__info">
+                            <p class="eyebrow">Novo · Conceito</p>
+                            <h3>Florae Orvalho Dourado</h3>
+                            <p class="card-produto__categoria">Óleo capilar</p>
+                            <p class="preco">R$ 54,90</p>
                             <button type="button" class="btn" data-acao="adicionar">Adicionar ao carrinho</button>
                         </div>
                     </article>
@@ -526,7 +570,7 @@
         <div class="carrinho__itens" id="carrinho-itens"></div>
         <div class="carrinho__rodape">
             <p class="carrinho__total"><span>Total</span> <span id="carrinho-total">R$ 0,00</span></p>
-            <button type="button" class="btn btn--primario btn--bloco" id="btn-finalizar">Finalizar pagamento</button>
+            <button type="button" class="btn btn--primario btn--bloco" id="btn-finalizar">Simular pedido</button>
         </div>
     </aside>
 
