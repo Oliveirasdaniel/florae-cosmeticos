@@ -145,7 +145,7 @@
                     pureza do meio ambiente para realçar a sua essência.</p>
                 <div class="hero-acoes">
                     <a href="#catalogo" class="btn btn--primario">Explorar catálogo</a>
-                    <a href="#diagnostico" class="btn btn--claro">Fazer diagnóstico capilar</a>
+                    <a href="#diagnostico" class="btn btn--claro">Consultar a Flora</a>
                 </div>
                 <ul class="selos">
                     <li>100% vegano</li>
@@ -228,12 +228,22 @@
                 <div class="cabecalho-secao">
                     <p class="eyebrow">Sob medida</p>
                     <h2 class="titulo-secao">Diagnóstico capilar Florae</h2>
-                    <p class="subtitulo-secao">Quatro perguntas rápidas e montamos a rotina botânica ideal para o seu
-                        cabelo — com os produtos certos, na ordem certa.</p>
+                    <p class="subtitulo-secao">Conte o que seu cabelo precisa ou responda a quatro perguntas. Leve sua rotina impressa ou em PDF.</p>
                 </div>
 
                 <div class="quiz revelar" id="quiz">
-                    <!-- Progresso -->
+                    <form id="flora">
+                        <p class="eyebrow">Flora · Consultora virtual</p>
+                        <label for="relato">Como está seu cabelo hoje?</label>
+                        <textarea id="relato" maxlength="350" required rows="3" placeholder="Meu cabelo é cacheado, tenho frizz e quero gastar até R$ 170."></textarea>
+                        <div class="quiz__acoes">
+                            <button class="btn btn--primario">Montar minha rotina</button>
+                            <button type="button" id="exemplo" class="btn btn--secundario">Usar exemplo</button>
+                        </div>
+                        <p role="status" id="aviso-flora"></p>
+                        <small>A Flora identifica palavras-chave e combina produtos por regras. Seu texto fica neste navegador.</small>
+                        <p class="alternativa">Ou responda passo a passo</p>
+                    </form>
                     <div class="quiz__progresso" id="quiz-progresso">
                         <div class="quiz__barra">
                             <div class="quiz__barra-preenchida" id="quiz-barra"></div>
@@ -258,13 +268,30 @@
                 <div class="cabecalho-secao">
                     <p class="eyebrow">E-commerce</p>
                     <h2 class="titulo-secao">Catálogo Florae</h2>
-                    <p class="subtitulo-secao">Clique na imagem para ver os ingredientes ou adicione direto ao carrinho.
+                    <p class="subtitulo-secao">Explore a linha capilar e toque nas fotos para ver os ingredientes. Os preços e as fórmulas dos conceitos são ilustrativos.
                     </p>
                 </div>
 
+                <div class="busca-linha">
+                    <input id="busca" type="search" aria-label="Buscar por produto ou ingrediente" placeholder="Busque por produto ou ingrediente">
+                    <select id="ordem" aria-label="Ordenar produtos">
+                        <option value="0">Destaques</option>
+                        <option value="1">Menor preço</option>
+                        <option value="-1">Maior preço</option>
+                    </select>
+                </div>
+                <div class="filtros" role="group" aria-label="Filtrar catálogo">
+                    <button type="button" aria-pressed="true">Todos</button>
+                    <button type="button" aria-pressed="false">Lavagem</button>
+                    <button type="button" aria-pressed="false">Condicionamento</button>
+                    <button type="button" aria-pressed="false">Tratamento</button>
+                    <button type="button" aria-pressed="false">Finalização</button>
+                    <button type="button" aria-pressed="false">Novidades</button>
+                </div>
+                <div class="resumo-linha"><span role="status" id="contagem"></span><button type="button" id="limpar" hidden>Limpar filtros</button></div>
                 <div class="grid-produtos" id="grid-produtos">
 
-                    <article class="card-produto revelar" data-nome="Florae Raiz Viva" data-categoria="Shampoo"
+                    <article data-grupo="Lavagem" class="card-produto revelar" data-nome="Florae Raiz Viva" data-categoria="Shampoo"
                         data-preco="59.90"
                         data-ingredientes="Aloe vera (babosa), extrato de alecrim, chá verde e camomila.">
                         <button type="button" class="card-produto__midia" data-acao="detalhes">
@@ -281,7 +308,7 @@
                         </div>
                     </article>
 
-                    <article class="card-produto revelar" data-nome="Florae Jardim Suave" data-categoria="Condicionador"
+                    <article data-grupo="Condicionamento" class="card-produto revelar" data-nome="Florae Jardim Suave" data-categoria="Condicionador"
                         data-preco="52.90"
                         data-ingredientes="Óleo de coco, manteiga de karité, aloe vera e extrato de lavanda.">
                         <button type="button" class="card-produto__midia" data-acao="detalhes">
@@ -298,7 +325,7 @@
                         </div>
                     </article>
 
-                    <article class="card-produto revelar" data-nome="Florae Hidratação Botânica"
+                    <article data-grupo="Tratamento" class="card-produto revelar" data-nome="Florae Hidratação Botânica"
                         data-categoria="Máscara hidratante" data-preco="69.90"
                         data-ingredientes="Aloe vera, óleo de argan, óleo de abacate e manteiga de karité.">
                         <button type="button" class="card-produto__midia" data-acao="detalhes">
@@ -315,7 +342,7 @@
                         </div>
                     </article>
 
-                    <article class="card-produto revelar" data-nome="Florae Definição Natural"
+                    <article data-grupo="Finalização" class="card-produto revelar" data-nome="Florae Definição Natural"
                         data-categoria="Creme de pentear" data-preco="49.90"
                         data-ingredientes="Aloe vera, óleo de coco, manteiga de murumuru e extrato de linhaça.">
                         <button type="button" class="card-produto__midia" data-acao="detalhes">
@@ -331,7 +358,7 @@
                         </div>
                     </article>
 
-                    <article class="card-produto revelar" data-nome="Gotas de Florae"
+                    <article data-grupo="Finalização" class="card-produto revelar" data-nome="Gotas de Florae"
                         data-categoria="Sérum capilar reparador" data-preco="49.90"
                         data-ingredientes="Óleo de argan, óleo de jojoba, óleo de semente de uva e vitamina E de origem vegetal.">
                         <button type="button" class="card-produto__midia" data-acao="detalhes">
@@ -348,7 +375,7 @@
                         </div>
                     </article>
 
-                    <article class="card-produto revelar" data-nome="Florae Raízes Renovadas"
+                    <article data-grupo="Tratamento" class="card-produto revelar" data-nome="Florae Raízes Renovadas"
                         data-categoria="Tônico revitalizante" data-preco="69.90"
                         data-ingredientes="Extrato de alecrim, hortelã, aloe vera e chá verde.">
                         <button type="button" class="card-produto__midia" data-acao="detalhes">
@@ -365,7 +392,7 @@
                         </div>
                     </article>
 
-                    <article class="card-produto revelar" data-nome="Florae Purificação Natural"
+                    <article data-grupo="Lavagem" class="card-produto revelar" data-nome="Florae Purificação Natural"
                         data-categoria="Esfoliante para o couro cabeludo" data-preco="52.90"
                         data-ingredientes="Açúcar demerara, aloe vera, óleo de jojoba e extrato de hortelã.">
                         <button type="button" class="card-produto__midia" data-acao="detalhes">
@@ -377,6 +404,346 @@
                             <h3>Florae Purificação Natural</h3>
                             <p class="card-produto__categoria">Esfoliante para o couro cabeludo</p>
                             <p class="preco">R$ 52,90</p>
+                            <button type="button" class="btn" data-acao="adicionar">Adicionar ao carrinho</button>
+                        </div>
+                    </article>
+
+                    <article data-grupo="Finalização" class="card-produto revelar" data-nome="Florae Brisa Botânica"
+                        data-categoria="Spray revitalizante" data-preco="45.90"
+                        data-ingredientes="Conceito com aloe vera, alecrim e lavanda.">
+                        <button type="button" class="card-produto__midia" data-acao="detalhes">
+                            <img src="brisa.svg" alt="Spray revitalizante Florae Brisa Botânica" width="627" height="1254" loading="lazy">
+                            <span class="card-produto__lupa" aria-hidden="true">Ver ingredientes</span>
+                            <span class="sr-only">Ver ingredientes do Florae Brisa Botânica</span>
+                        </button>
+                        <div class="card-produto__info">
+                            <p class="eyebrow">Novo · Conceito</p>
+                            <h3>Florae Brisa Botânica</h3>
+                            <p class="card-produto__categoria">Spray revitalizante</p>
+                            <p class="preco">R$ 45,90</p>
+                            <button type="button" class="btn" data-acao="adicionar">Adicionar ao carrinho</button>
+                        </div>
+                    </article>
+
+                    <article data-grupo="Finalização" class="card-produto revelar" data-nome="Florae Orvalho Dourado"
+                        data-categoria="Óleo capilar" data-preco="54.90"
+                        data-ingredientes="Conceito com óleos de argan e jojoba.">
+                        <button type="button" class="card-produto__midia" data-acao="detalhes">
+                            <img src="orvalho.svg" alt="Óleo capilar Florae Orvalho Dourado" width="627" height="1254" loading="lazy">
+                            <span class="card-produto__lupa" aria-hidden="true">Ver ingredientes</span>
+                            <span class="sr-only">Ver ingredientes do Florae Orvalho Dourado</span>
+                        </button>
+                        <div class="card-produto__info">
+                            <p class="eyebrow">Novo · Conceito</p>
+                            <h3>Florae Orvalho Dourado</h3>
+                            <p class="card-produto__categoria">Óleo capilar</p>
+                            <p class="preco">R$ 54,90</p>
+                            <button type="button" class="btn" data-acao="adicionar">Adicionar ao carrinho</button>
+                        </div>
+                    </article>
+
+                    <article data-grupo="Lavagem" class="card-produto revelar" data-nome="Florae Equilíbrio Verde"
+                        data-categoria="Shampoo" data-preco="54.90"
+                        data-ingredientes="Hortelã, babosa, alecrim, chá verde e camomila.">
+                        <button type="button" class="card-produto__midia" data-acao="detalhes">
+                            <img src="linha/1.webp" alt="Shampoo Florae Equilíbrio Verde" width="450" height="563" loading="lazy">
+                            <span class="card-produto__lupa" aria-hidden="true">Ver ingredientes</span>
+                            <span class="sr-only">Ver ingredientes do Florae Equilíbrio Verde</span>
+                        </button>
+                        <div class="card-produto__info">
+                            <p class="eyebrow">Novo · Conceito</p>
+                            <h3>Florae Equilíbrio Verde</h3>
+                            <p class="card-produto__categoria">Shampoo</p>
+                            <p class="preco">R$ 54,90</p>
+                            <button type="button" class="btn" data-acao="adicionar">Adicionar ao carrinho</button>
+                        </div>
+                    </article>
+
+                    <article data-grupo="Condicionamento" class="card-produto revelar" data-nome="Florae Leite de Aveia"
+                        data-categoria="Condicionador" data-preco="49.90"
+                        data-ingredientes="Aveia, babosa, alecrim, chá verde e camomila.">
+                        <button type="button" class="card-produto__midia" data-acao="detalhes">
+                            <img src="linha/2.webp" alt="Condicionador Florae Leite de Aveia" width="450" height="563" loading="lazy">
+                            <span class="card-produto__lupa" aria-hidden="true">Ver ingredientes</span>
+                            <span class="sr-only">Ver ingredientes do Florae Leite de Aveia</span>
+                        </button>
+                        <div class="card-produto__info">
+                            <p class="eyebrow">Novo · Conceito</p>
+                            <h3>Florae Leite de Aveia</h3>
+                            <p class="card-produto__categoria">Condicionador</p>
+                            <p class="preco">R$ 49,90</p>
+                            <button type="button" class="btn" data-acao="adicionar">Adicionar ao carrinho</button>
+                        </div>
+                    </article>
+
+                    <article data-grupo="Lavagem" class="card-produto revelar" data-nome="Florae Mel de Agave"
+                        data-categoria="Pré-shampoo" data-preco="44.90"
+                        data-ingredientes="Agave, babosa, alecrim, chá verde e camomila.">
+                        <button type="button" class="card-produto__midia" data-acao="detalhes">
+                            <img src="linha/3.webp" alt="Pré-shampoo Florae Mel de Agave" width="450" height="563" loading="lazy">
+                            <span class="card-produto__lupa" aria-hidden="true">Ver ingredientes</span>
+                            <span class="sr-only">Ver ingredientes do Florae Mel de Agave</span>
+                        </button>
+                        <div class="card-produto__info">
+                            <p class="eyebrow">Novo · Conceito</p>
+                            <h3>Florae Mel de Agave</h3>
+                            <p class="card-produto__categoria">Pré-shampoo</p>
+                            <p class="preco">R$ 44,90</p>
+                            <button type="button" class="btn" data-acao="adicionar">Adicionar ao carrinho</button>
+                        </div>
+                    </article>
+
+                    <article data-grupo="Tratamento" class="card-produto revelar" data-nome="Florae Manteiga de Manga"
+                        data-categoria="Máscara nutritiva" data-preco="64.90"
+                        data-ingredientes="Manteiga de manga, babosa, alecrim, chá verde e camomila.">
+                        <button type="button" class="card-produto__midia" data-acao="detalhes">
+                            <img src="linha/4.webp" alt="Máscara nutritiva Florae Manteiga de Manga" width="450" height="563" loading="lazy">
+                            <span class="card-produto__lupa" aria-hidden="true">Ver ingredientes</span>
+                            <span class="sr-only">Ver ingredientes do Florae Manteiga de Manga</span>
+                        </button>
+                        <div class="card-produto__info">
+                            <p class="eyebrow">Novo · Conceito</p>
+                            <h3>Florae Manteiga de Manga</h3>
+                            <p class="card-produto__categoria">Máscara nutritiva</p>
+                            <p class="preco">R$ 64,90</p>
+                            <button type="button" class="btn" data-acao="adicionar">Adicionar ao carrinho</button>
+                        </div>
+                    </article>
+
+                    <article data-grupo="Tratamento" class="card-produto revelar" data-nome="Florae Força da Mata"
+                        data-categoria="Máscara reconstrutora" data-preco="72.90"
+                        data-ingredientes="Bambu, babosa, alecrim, chá verde e camomila.">
+                        <button type="button" class="card-produto__midia" data-acao="detalhes">
+                            <img src="linha/5.webp" alt="Máscara reconstrutora Florae Força da Mata" width="450" height="563" loading="lazy">
+                            <span class="card-produto__lupa" aria-hidden="true">Ver ingredientes</span>
+                            <span class="sr-only">Ver ingredientes do Florae Força da Mata</span>
+                        </button>
+                        <div class="card-produto__info">
+                            <p class="eyebrow">Novo · Conceito</p>
+                            <h3>Florae Força da Mata</h3>
+                            <p class="card-produto__categoria">Máscara reconstrutora</p>
+                            <p class="preco">R$ 72,90</p>
+                            <button type="button" class="btn" data-acao="adicionar">Adicionar ao carrinho</button>
+                        </div>
+                    </article>
+
+                    <article data-grupo="Lavagem" class="card-produto revelar" data-nome="Florae Violeta"
+                        data-categoria="Shampoo matizador" data-preco="59.90"
+                        data-ingredientes="Violeta, babosa, alecrim, chá verde e camomila.">
+                        <button type="button" class="card-produto__midia" data-acao="detalhes">
+                            <img src="linha/6.webp" alt="Shampoo matizador Florae Violeta" width="450" height="563" loading="lazy">
+                            <span class="card-produto__lupa" aria-hidden="true">Ver ingredientes</span>
+                            <span class="sr-only">Ver ingredientes do Florae Violeta</span>
+                        </button>
+                        <div class="card-produto__info">
+                            <p class="eyebrow">Novo · Conceito</p>
+                            <h3>Florae Violeta</h3>
+                            <p class="card-produto__categoria">Shampoo matizador</p>
+                            <p class="preco">R$ 59,90</p>
+                            <button type="button" class="btn" data-acao="adicionar">Adicionar ao carrinho</button>
+                        </div>
+                    </article>
+
+                    <article data-grupo="Finalização" class="card-produto revelar" data-nome="Florae Sol de Verão"
+                        data-categoria="Protetor térmico" data-preco="56.90"
+                        data-ingredientes="Babosa, girassol, vitamina E e pantenol.">
+                        <button type="button" class="card-produto__midia" data-acao="detalhes">
+                            <img src="linha/7.webp" alt="Protetor térmico Florae Sol de Verão" width="450" height="563" loading="lazy">
+                            <span class="card-produto__lupa" aria-hidden="true">Ver ingredientes</span>
+                            <span class="sr-only">Ver ingredientes do Florae Sol de Verão</span>
+                        </button>
+                        <div class="card-produto__info">
+                            <p class="eyebrow">Novo · Conceito</p>
+                            <h3>Florae Sol de Verão</h3>
+                            <p class="card-produto__categoria">Protetor térmico</p>
+                            <p class="preco">R$ 56,90</p>
+                            <button type="button" class="btn" data-acao="adicionar">Adicionar ao carrinho</button>
+                        </div>
+                    </article>
+
+                    <article data-grupo="Finalização" class="card-produto revelar" data-nome="Florae Ondas Livres"
+                        data-categoria="Mousse" data-preco="53.90"
+                        data-ingredientes="Babosa, linhaça, proteína vegetal e chás botânicos.">
+                        <button type="button" class="card-produto__midia" data-acao="detalhes">
+                            <img src="linha/8.webp" alt="Mousse Florae Ondas Livres" width="450" height="563" loading="lazy">
+                            <span class="card-produto__lupa" aria-hidden="true">Ver ingredientes</span>
+                            <span class="sr-only">Ver ingredientes do Florae Ondas Livres</span>
+                        </button>
+                        <div class="card-produto__info">
+                            <p class="eyebrow">Novo · Conceito</p>
+                            <h3>Florae Ondas Livres</h3>
+                            <p class="card-produto__categoria">Mousse</p>
+                            <p class="preco">R$ 53,90</p>
+                            <button type="button" class="btn" data-acao="adicionar">Adicionar ao carrinho</button>
+                        </div>
+                    </article>
+
+                    <article data-grupo="Finalização" class="card-produto revelar" data-nome="Florae Cachos de Aloe"
+                        data-categoria="Gelatina modeladora" data-preco="47.90"
+                        data-ingredientes="Babosa, hibisco, chia e linhaça.">
+                        <button type="button" class="card-produto__midia" data-acao="detalhes">
+                            <img src="linha/9.webp" alt="Gelatina modeladora Florae Cachos de Aloe" width="450" height="563" loading="lazy">
+                            <span class="card-produto__lupa" aria-hidden="true">Ver ingredientes</span>
+                            <span class="sr-only">Ver ingredientes do Florae Cachos de Aloe</span>
+                        </button>
+                        <div class="card-produto__info">
+                            <p class="eyebrow">Novo · Conceito</p>
+                            <h3>Florae Cachos de Aloe</h3>
+                            <p class="card-produto__categoria">Gelatina modeladora</p>
+                            <p class="preco">R$ 47,90</p>
+                            <button type="button" class="btn" data-acao="adicionar">Adicionar ao carrinho</button>
+                        </div>
+                    </article>
+
+                    <article data-grupo="Finalização" class="card-produto revelar" data-nome="Florae Flor de Laranjeira"
+                        data-categoria="Perfume capilar" data-preco="69.90"
+                        data-ingredientes="Flor de laranjeira, babosa e vitamina E.">
+                        <button type="button" class="card-produto__midia" data-acao="detalhes">
+                            <img src="linha/10.webp" alt="Perfume capilar Florae Flor de Laranjeira" width="450" height="563" loading="lazy">
+                            <span class="card-produto__lupa" aria-hidden="true">Ver ingredientes</span>
+                            <span class="sr-only">Ver ingredientes do Florae Flor de Laranjeira</span>
+                        </button>
+                        <div class="card-produto__info">
+                            <p class="eyebrow">Novo · Conceito</p>
+                            <h3>Florae Flor de Laranjeira</h3>
+                            <p class="card-produto__categoria">Perfume capilar</p>
+                            <p class="preco">R$ 69,90</p>
+                            <button type="button" class="btn" data-acao="adicionar">Adicionar ao carrinho</button>
+                        </div>
+                    </article>
+
+                    <article data-grupo="Tratamento" class="card-produto revelar" data-nome="Florae Lua Serena"
+                        data-categoria="Sérum noturno" data-preco="74.90"
+                        data-ingredientes="Lavanda, jojoba, babosa e vitamina E.">
+                        <button type="button" class="card-produto__midia" data-acao="detalhes">
+                            <img src="linha/11.webp" alt="Sérum noturno Florae Lua Serena" width="450" height="563" loading="lazy">
+                            <span class="card-produto__lupa" aria-hidden="true">Ver ingredientes</span>
+                            <span class="sr-only">Ver ingredientes do Florae Lua Serena</span>
+                        </button>
+                        <div class="card-produto__info">
+                            <p class="eyebrow">Novo · Conceito</p>
+                            <h3>Florae Lua Serena</h3>
+                            <p class="card-produto__categoria">Sérum noturno</p>
+                            <p class="preco">R$ 74,90</p>
+                            <button type="button" class="btn" data-acao="adicionar">Adicionar ao carrinho</button>
+                        </div>
+                    </article>
+
+                    <article data-grupo="Finalização" class="card-produto revelar" data-nome="Florae Nuvem de Coco"
+                        data-categoria="Leave-in" data-preco="48.90"
+                        data-ingredientes="Óleo de coco, babosa, karité e vitamina E.">
+                        <button type="button" class="card-produto__midia" data-acao="detalhes">
+                            <img src="linha/12.webp" alt="Leave-in Florae Nuvem de Coco" width="450" height="563" loading="lazy">
+                            <span class="card-produto__lupa" aria-hidden="true">Ver ingredientes</span>
+                            <span class="sr-only">Ver ingredientes do Florae Nuvem de Coco</span>
+                        </button>
+                        <div class="card-produto__info">
+                            <p class="eyebrow">Novo · Conceito</p>
+                            <h3>Florae Nuvem de Coco</h3>
+                            <p class="card-produto__categoria">Leave-in</p>
+                            <p class="preco">R$ 48,90</p>
+                            <button type="button" class="btn" data-acao="adicionar">Adicionar ao carrinho</button>
+                        </div>
+                    </article>
+
+                    <article data-grupo="Lavagem" class="card-produto revelar" data-nome="Florae Bosque"
+                        data-categoria="Shampoo sólido" data-preco="42.90"
+                        data-ingredientes="Eucalipto e argila verde.">
+                        <button type="button" class="card-produto__midia" data-acao="detalhes">
+                            <img src="linha/13.webp" alt="Shampoo sólido Florae Bosque" width="450" height="563" loading="lazy">
+                            <span class="card-produto__lupa" aria-hidden="true">Ver ingredientes</span>
+                            <span class="sr-only">Ver ingredientes do Florae Bosque</span>
+                        </button>
+                        <div class="card-produto__info">
+                            <p class="eyebrow">Novo · Conceito</p>
+                            <h3>Florae Bosque</h3>
+                            <p class="card-produto__categoria">Shampoo sólido</p>
+                            <p class="preco">R$ 42,90</p>
+                            <button type="button" class="btn" data-acao="adicionar">Adicionar ao carrinho</button>
+                        </div>
+                    </article>
+
+                    <article data-grupo="Condicionamento" class="card-produto revelar" data-nome="Florae Algodão"
+                        data-categoria="Condicionador sólido" data-preco="42.90"
+                        data-ingredientes="Óleo de algodão e manteiga de karité.">
+                        <button type="button" class="card-produto__midia" data-acao="detalhes">
+                            <img src="linha/14.webp" alt="Condicionador sólido Florae Algodão" width="450" height="563" loading="lazy">
+                            <span class="card-produto__lupa" aria-hidden="true">Ver ingredientes</span>
+                            <span class="sr-only">Ver ingredientes do Florae Algodão</span>
+                        </button>
+                        <div class="card-produto__info">
+                            <p class="eyebrow">Novo · Conceito</p>
+                            <h3>Florae Algodão</h3>
+                            <p class="card-produto__categoria">Condicionador sólido</p>
+                            <p class="preco">R$ 42,90</p>
+                            <button type="button" class="btn" data-acao="adicionar">Adicionar ao carrinho</button>
+                        </div>
+                    </article>
+
+                    <article data-grupo="Lavagem" class="card-produto revelar" data-nome="Florae Banho de Seda"
+                        data-categoria="Co-wash" data-preco="51.90"
+                        data-ingredientes="Aveia e óleo de amêndoas.">
+                        <button type="button" class="card-produto__midia" data-acao="detalhes">
+                            <img src="linha/15.webp" alt="Co-wash Florae Banho de Seda" width="450" height="563" loading="lazy">
+                            <span class="card-produto__lupa" aria-hidden="true">Ver ingredientes</span>
+                            <span class="sr-only">Ver ingredientes do Florae Banho de Seda</span>
+                        </button>
+                        <div class="card-produto__info">
+                            <p class="eyebrow">Novo · Conceito</p>
+                            <h3>Florae Banho de Seda</h3>
+                            <p class="card-produto__categoria">Co-wash</p>
+                            <p class="preco">R$ 51,90</p>
+                            <button type="button" class="btn" data-acao="adicionar">Adicionar ao carrinho</button>
+                        </div>
+                    </article>
+
+                    <article data-grupo="Tratamento" class="card-produto revelar" data-nome="Florae Vinagre de Maçã"
+                        data-categoria="Acidificante" data-preco="46.90"
+                        data-ingredientes="Vinagre de maçã e babosa.">
+                        <button type="button" class="card-produto__midia" data-acao="detalhes">
+                            <img src="linha/16.webp" alt="Acidificante Florae Vinagre de Maçã" width="450" height="563" loading="lazy">
+                            <span class="card-produto__lupa" aria-hidden="true">Ver ingredientes</span>
+                            <span class="sr-only">Ver ingredientes do Florae Vinagre de Maçã</span>
+                        </button>
+                        <div class="card-produto__info">
+                            <p class="eyebrow">Novo · Conceito</p>
+                            <h3>Florae Vinagre de Maçã</h3>
+                            <p class="card-produto__categoria">Acidificante</p>
+                            <p class="preco">R$ 46,90</p>
+                            <button type="button" class="btn" data-acao="adicionar">Adicionar ao carrinho</button>
+                        </div>
+                    </article>
+
+                    <article data-grupo="Condicionamento" class="card-produto revelar" data-nome="Florae Água de Rosas"
+                        data-categoria="Desembaraçante" data-preco="41.90"
+                        data-ingredientes="Água de rosas e pantenol.">
+                        <button type="button" class="card-produto__midia" data-acao="detalhes">
+                            <img src="linha/17.webp" alt="Desembaraçante Florae Água de Rosas" width="450" height="563" loading="lazy">
+                            <span class="card-produto__lupa" aria-hidden="true">Ver ingredientes</span>
+                            <span class="sr-only">Ver ingredientes do Florae Água de Rosas</span>
+                        </button>
+                        <div class="card-produto__info">
+                            <p class="eyebrow">Novo · Conceito</p>
+                            <h3>Florae Água de Rosas</h3>
+                            <p class="card-produto__categoria">Desembaraçante</p>
+                            <p class="preco">R$ 41,90</p>
+                            <button type="button" class="btn" data-acao="adicionar">Adicionar ao carrinho</button>
+                        </div>
+                    </article>
+
+                    <article data-grupo="Finalização" class="card-produto revelar" data-nome="Florae Cacau Puro"
+                        data-categoria="Pomada modeladora" data-preco="43.90"
+                        data-ingredientes="Manteiga de cacau e cera de carnaúba.">
+                        <button type="button" class="card-produto__midia" data-acao="detalhes">
+                            <img src="linha/18.webp" alt="Pomada modeladora Florae Cacau Puro" width="450" height="563" loading="lazy">
+                            <span class="card-produto__lupa" aria-hidden="true">Ver ingredientes</span>
+                            <span class="sr-only">Ver ingredientes do Florae Cacau Puro</span>
+                        </button>
+                        <div class="card-produto__info">
+                            <p class="eyebrow">Novo · Conceito</p>
+                            <h3>Florae Cacau Puro</h3>
+                            <p class="card-produto__categoria">Pomada modeladora</p>
+                            <p class="preco">R$ 43,90</p>
                             <button type="button" class="btn" data-acao="adicionar">Adicionar ao carrinho</button>
                         </div>
                     </article>
@@ -526,7 +893,7 @@
         <div class="carrinho__itens" id="carrinho-itens"></div>
         <div class="carrinho__rodape">
             <p class="carrinho__total"><span>Total</span> <span id="carrinho-total">R$ 0,00</span></p>
-            <button type="button" class="btn btn--primario btn--bloco" id="btn-finalizar">Finalizar pagamento</button>
+            <button type="button" class="btn btn--primario btn--bloco" id="btn-finalizar">Simular pedido</button>
         </div>
     </aside>
 
