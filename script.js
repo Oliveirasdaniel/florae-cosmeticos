@@ -315,6 +315,45 @@
         };
     }
 
+    const grade = $('#grid-produtos');
+    const produtos = $$('.card-produto', grade);
+    const busca = $('#busca');
+    const ordenar = $('#ordem');
+    const filtros = $$('.filtros button');
+    const normalizar = texto => texto.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    function filtrar() {
+        const grupo = filtros.find(btn => btn.getAttribute('aria-pressed') === 'true').textContent;
+        const termos = normalizar(busca.value.trim()).split(/\s+/);
+        const direcao = Number(ordenar.value);
+        let total = 0;
+        const lista = produtos.slice();
+        if (direcao) lista.sort((a,b) => direcao * (a.dataset.preco - b.dataset.preco));
+        for (const card of lista) {
+            const {nome, categoria, ingredientes} = card.dataset;
+            const texto = normalizar([nome, categoria, ingredientes].join(' '));
+            const incluir = grupo === 'Todos' || card.dataset.grupo === grupo ||
+                (grupo === 'Novidades' && card.querySelector('.eyebrow'));
+            card.hidden = !incluir || !termos.every(termo => texto.includes(termo));
+            if (!card.hidden) total++;
+            grade.append(card);
+        }
+        $('#contagem').textContent = !total ? 'Nenhum produto encontrado.' :
+            total === 1 ? '1 produto' : total + ' produtos';
+        $('#limpar').hidden = !busca.value && !direcao && grupo === 'Todos';
+    }
+    filtros.forEach(btn => btn.onclick = () => {
+        filtros.forEach(outro => outro.setAttribute('aria-pressed', String(btn === outro)));
+        filtrar();
+    });
+    busca.oninput = ordenar.onchange = filtrar;
+    $('#limpar').onclick = () => {
+        busca.value = '';
+        ordenar.value = '0';
+        filtros[0].click();
+        busca.focus();
+    };
+    filtrar();
+
     // Um único ouvinte delegado cobre todos os cards do catálogo.
     $('#grid-produtos').addEventListener('click', (evento) => {
         const gatilho = evento.target.closest('[data-acao]');
@@ -535,13 +574,13 @@
         }
         const kit = calcularKit(dados, teto);
         if (!kit.length) {
-            aviso.textContent = 'Nenhum item recomendado cabe nesse valor. O menor preço do catálogo é R$ 45,90.';
+            aviso.textContent = 'Nenhum item recomendado cabe nesse valor. O menor preço do catálogo é R$ 41,90.';
             return;
         }
         renderizarResultado(dados, teto);
     };
 
-    const ordem = ['esfoliante', 'shampoo', 'mascara', 'condicionador', 'tonico', 'creme', 'brisa', 'serum', 'orvalho'];
+    const ordem = ['esfoliante', 'shampoo', 'equilibrio', 'mascara', 'manga', 'mata', 'condicionador', 'aveia', 'rosas', 'tonico', 'creme', 'coco', 'mousse', 'aloe', 'brisa', 'serum', 'orvalho'];
     const motivos = {
         brisa: 'Revitalização entre lavagens', orvalho: 'Acabamento das pontas',
         shampoo: 'Limpeza dos fios e da raiz', condicionador: 'Desembaraço depois da lavagem',
@@ -549,6 +588,17 @@
         serum: 'Brilho e acabamento das pontas', tonico: 'Cuidado da raiz', esfoliante: 'Limpeza do couro cabeludo'
     };
 
+    // Os dados dos lançamentos vêm dos mesmos cards usados no carrinho.
+    const lancamentos = {
+        equilibrio: [1, 'Limpeza da raiz'], aveia: [2, 'Condicionamento dos fios'],
+        manga: [4, 'Nutrição do comprimento'], mata: [5, 'Cuidado dos fios quebradiços'],
+        mousse: [8, 'Modelagem das ondas'], aloe: [9, 'Definição dos cachos'],
+        coco: [12, 'Finalização sem enxágue'], rosas: [17, 'Desembaraço dos fios']
+    };
+    for (const [id, [numero, motivo]] of Object.entries(lancamentos)) {
+        PRODUTOS[id] = lerProduto($('img[src="linha/' + numero + '.webp"]').closest('article'));
+        motivos[id] = motivo;
+    }
     function calcularKit(dados, teto) {
         const pontos = {};
 
@@ -561,7 +611,15 @@
         });
 
         // Shampoo e condicionador são a base de qualquer rotina.
-        const base = ['shampoo', 'condicionador'];
+        const base = [dados.raiz === 'oleosa' ? 'equilibrio' : 'shampoo',
+            dados.raiz === 'seca' ? 'aveia' : 'condicionador'];
+        if (dados.preocupacao === 'frizz' && dados.tipo === 'ondulado') pontos.mousse = 8;
+        if (dados.preocupacao === 'frizz' && dados.tipo === 'crespo') pontos.aloe = 8;
+        if (dados.preocupacao === 'quebra') { delete pontos.mascara; pontos.mata = 9; }
+        if (dados.preocupacao === 'ressecamento' && dados.raiz === 'seca') {
+            delete pontos.mascara;
+            pontos.manga = 10;
+        }
 
         if (dados.preocupacao === 'frizz') pontos.brisa = 3;
         if (dados.preocupacao === 'ressecamento') pontos.orvalho = 3;
@@ -577,8 +635,8 @@
             const foco = { frizz: 'creme', ressecamento: 'mascara', quebra: 'serum', queda: 'tonico' };
             if (dados.preocupacao === "ressecamento" && teto < custo("mascara")) candidatos.unshift("orvalho");
             candidatos.unshift(foco[dados.preocupacao]);
-            if (dados.preocupacao === 'frizz') candidatos.push('brisa');
-            if (dados.preocupacao === 'ressecamento') candidatos.push('orvalho');
+            if (dados.preocupacao === 'frizz') candidatos.push('brisa', 'rosas');
+            if (dados.preocupacao === 'ressecamento') candidatos.push('orvalho', 'coco');
         }
         const kit = new Set();
         for (const id of candidatos) {

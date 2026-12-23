@@ -1778,3 +1778,21 @@ p {
 .card-produto__midia img { height:auto; }
 .card-produto__info .eyebrow { font-size:.68rem; margin-bottom:.25rem; color:var(--verde); }
 .card-produto__midia img[src$=".svg"] { object-fit:contain; background:#f0e3d5; }
+
+.busca-linha, .filtros, .resumo-linha { display:flex; align-items:center; gap:.65rem; flex-wrap:wrap; margin-bottom:1.25rem; }
+.busca-linha input, .busca-linha select, .filtros button {
+    font:inherit; font-size:.9rem; color:var(--verde); background:white;
+    border:1px solid #aeb8aa; padding:.72rem 1rem; border-radius:2rem;
+}
+.busca-linha input { flex:1 1 340px; min-width:0; }
+.busca-linha select { cursor:pointer; }
+.filtros button { padding:.5rem .95rem; font-size:.84rem; }
+.filtros button[aria-pressed=true] { background:var(--verde); color:white; border-color:var(--verde); }
+.filtros button:hover { border-color:var(--verde); }
+.resumo-linha { justify-content:space-between; color:var(--texto-suave); font-size:.9rem; }
+#limpar { text-decoration:underline; color:var(--verde); }
+@media(max-width:560px){
+    .filtros { gap:.4rem; }
+    .filtros button { font-size:.79rem; padding:.45rem .65rem; }
+    .busca-linha select { width:100%; }
+}
